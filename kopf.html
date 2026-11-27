@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parabeln im Kopf – Lernpfad quadratische Funktionen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4 Q16 52 28 4' fill='none' stroke='%23144FCF' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=983b11eb">
+<link rel="stylesheet" href="assets/kopf.css?v=b1346203">
+</head>
+<body>
+<header class="hero mini" id="top">
+  <div class="wrap">
+    <div class="mini-bar">
+      <a class="mini-home" href="index.html"><span class="eyebrow">Mathematik 10 · E-Kurs</span><b>Lernpfad quadratische Funktionen</b></a>
+      <a class="btn mini-btn" href="index.html">⌂ Übersicht</a>
+    </div>
+    <details class="navbox"><summary>Alle Bereiche und Bausteine</summary>
+    <nav class="pnav" aria-label="Bereiche">
+      <a class="nbtn sk" href="startklar.html" data-view="startklar">▶ Startklar für Funktionen</a>
+      <div class="nrow bs" aria-label="Bausteine">
+        <a class="nbtn wk" href="b1.html" data-view="w1"><b>B1</b> Lineare Funktionen</a>
+        <a class="nbtn wk" href="b2.html" data-view="w2"><b>B2</b> Normalparabel</a>
+        <a class="nbtn wk" href="b3.html" data-view="w3"><b>B3</b> Streckfaktor a</a>
+        <a class="nbtn wk" href="b4.html" data-view="w4"><b>B4</b> Scheitelpunktform</a>
+        <a class="nbtn wk" href="b5.html" data-view="w5"><b>B5</b> Normalform</a>
+        <a class="nbtn wk" href="ka.html" data-view="ka"><b>KA</b> Klassenarbeit B1–B5</a>
+        <a class="nbtn wk" href="b6.html" data-view="w6"><b>B6</b> Nullstellen</a>
+        <a class="nbtn wk" href="b7.html" data-view="w7"><b>B7</b> Sachaufgaben</a>
+      </div>
+      <a class="nbtn wk zap" href="b8.html" data-view="w8"><b>B8</b> ZAP Prüfungsfit – original Prüfungsaufgaben üben</a>
+      <div class="nrow bs gr" aria-label="Werkzeuge">
+        <a class="nbtn gr" href="labor.html" data-view="labor">⊕ Parabel-Labor</a>
+        <a class="nbtn gr" href="trainer.html" data-view="trainer">↻ Trainer</a>
+        <a class="nbtn gr" href="ich-kann.html" data-view="check">✓ Ich-kann-Liste</a>
+        <a class="nbtn gr" href="glossar.html" data-view="glossar">Aa Glossar</a>
+      </div>
+      <a class="nbtn gr wide" href="#kopf" data-view="kopf" aria-current="page">◎ Parabeln im Kopf – Kopfmathematik zum Stundenstart, auch für den Beamer</a>
+      <a class="nbtn gr wide" href="fuev.html" data-view="fuev">✎ Lösungen zu den FÜV – Musterlösungen zu Baustein 1–7</a>
+      <a class="nbtn gr wide" href="basis.html" data-view="basis">▦ Basis-Blöcke – Erklärungen, Lösungen zu den Blättern und Schritt-Trainer</a>
+    </nav>
+    </details>
+  </div>
+</header>
+<div class="wrap layout">
+  <main>
+    <section class="unit" id="kopf">
+    <div class="unit-head"><span class="tag">Kopfmathematik</span><h2>Parabeln im Kopf</h2></div>
+    <p class="goal">Sieh dir die Gleichung an und stell dir die Parabel vor – <b>ohne zu rechnen</b>. Dann scribbelst du sie auf dein Blatt und vergleichst.</p>
+
+    <div class="pk-modes" role="tablist" aria-label="Modus">
+      <button type="button" class="pk-mode" id="mStud" aria-pressed="true">✎ Ich übe allein</button>
+      <button type="button" class="pk-mode" id="mBeam" aria-pressed="false">▣ Beamer (Lehrkraft)</button>
+    </div>
+
+    <div class="pk-stages" aria-label="Stufe">
+      <span class="pk-lab">Stufe:</span>
+      <button type="button" class="pk-st" data-s="2"><b>B2</b> y = x² + e</button>
+      <button type="button" class="pk-st" data-s="3"><b>B3</b> y = ax² + e</button>
+      <button type="button" class="pk-st" data-s="4"><b>B4</b> Scheitelpunktform</button>
+      <button type="button" class="pk-st" data-s="5"><b>B5–B8</b> gemischt</button>
+    </div>
+
+    <!-- ============ Schülermodus ============ -->
+    <div id="stud" class="pk-card">
+      <div class="pk-eq" id="sEq" aria-live="polite"></div>
+      <ol class="pk-steps" id="sSteps">
+        <li class="pk-step" data-k="1">
+          <h3><span class="pk-n">1</span> Stell sie dir vor</h3>
+          <p>Schließ kurz die Augen. Wo liegt der Scheitelpunkt? Ist die Parabel nach oben oder nach unten geöffnet? Ist sie schmaler oder breiter als die Normalparabel?</p>
+          <button type="button" class="btn primary big" data-next>Ich sehe sie vor mir</button>
+        </li>
+        <li class="pk-step" data-k="2">
+          <h3><span class="pk-n">2</span> Grob: Wo liegt sie?</h3>
+          <p class="pk-q">Wo liegt der Scheitelpunkt S?</p>
+          <div class="pk-opts" data-f="lage">
+            <button type="button" data-v="lo">oben links</button><button type="button" data-v="ro">oben rechts</button>
+            <button type="button" data-v="lu">unten links</button><button type="button" data-v="ru">unten rechts</button>
+            <button type="button" data-v="ax">auf einer Achse</button>
+          </div>
+          <p class="pk-q">Wie ist die Parabel geöffnet?</p>
+          <div class="pk-opts" data-f="off1"><button type="button" data-v="o">nach oben ∪</button><button type="button" data-v="u">nach unten ∩</button></div>
+          <button type="button" class="btn primary big" data-next>Weiter</button>
+        </li>
+        <li class="pk-step" data-k="3">
+          <h3><span class="pk-n">3</span> Scribbeln</h3>
+          <p>Zeichne auf deinem Blatt ein <b>kleines Koordinatensystem</b> – ohne Lineal, ohne genaue Einteilung. Trag S ungefähr ein und skizziere die Parabel.</p>
+          <button type="button" class="btn primary big" data-next>Fertig gescribbelt</button>
+        </li>
+        <li class="pk-step" data-k="4">
+          <h3><span class="pk-n">4</span> Genau angeben</h3>
+          <p class="pk-q">Scheitelpunkt</p>
+          <div class="pk-s">S(<span class="pk-in"><button type="button" class="pk-pm" data-for="sx" aria-label="Vorzeichen x wechseln">±</button><input id="sx" inputmode="decimal" autocomplete="off" aria-label="x-Koordinate von S"></span>|<span class="pk-in"><button type="button" class="pk-pm" data-for="sy" aria-label="Vorzeichen y wechseln">±</button><input id="sy" inputmode="decimal" autocomplete="off" aria-label="y-Koordinate von S"></span>)</div>
+          <p class="pk-q">Öffnung</p>
+          <div class="pk-opts" data-f="off"><button type="button" data-v="o">nach oben</button><button type="button" data-v="u">nach unten</button></div>
+          <p class="pk-q">Form</p>
+          <div class="pk-opts" data-f="form"><button type="button" data-v="n">Normalparabel</button><button type="button" data-v="g">gestreckt (schmaler)</button><button type="button" data-v="s">gestaucht (breiter)</button></div>
+          <p class="pk-q">Nullstellen – überlegen, nicht rechnen!</p>
+          <div class="pk-opts" data-f="nst"><button type="button" data-v="0">keine</button><button type="button" data-v="1">eine</button><button type="button" data-v="2">zwei</button></div>
+          <button type="button" class="btn primary big" data-next>Lösung zeigen</button>
+        </li>
+        <li class="pk-step" data-k="5">
+          <h3><span class="pk-n">5</span> Vergleichen</h3>
+          <div class="pk-sol">
+            <div class="pk-fig" id="sFig"></div>
+            <div>
+              <table class="pk-tab" id="sTab"></table>
+              <p class="pk-why" id="sWhy"></p>
+              <p class="pk-hint">Vergleiche auch mit deinem Scribble: Liegt S an der richtigen Stelle? Passt die Öffnung?</p>
+            </div>
+          </div>
+          <button type="button" class="btn primary big" id="sNew">Nächste Gleichung ▶</button>
+          <span class="pk-score" id="sScore"></span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- ============ Beamer-Modus ============ -->
+    <div id="beam" class="pk-card pk-beam" hidden>
+      <div class="pk-eq pk-eq-big" id="bEq"></div>
+      <ol class="pk-bsteps" id="bSteps">
+        <li data-b="0"><span class="pk-n">1</span> <b>Augen zu:</b> Stellt euch die Parabel vor.</li>
+        <li data-b="1"><span class="pk-n">2</span> <b>Zeigt mit der Hand:</b> Wo liegt S? Nach oben oder nach unten geöffnet?</li>
+        <li data-b="2"><span class="pk-n">3</span> <b>Scribbelt</b> die Parabel auf euer Blatt.</li>
+        <li data-b="3"><span class="pk-n">4</span> <b>Genau:</b> Koordinaten von S? Normalparabel, gestreckt oder gestaucht?</li>
+        <li data-b="4"><span class="pk-n">5</span> <b>Nullstellen:</b> keine, eine oder zwei? Begründet ohne zu rechnen.</li>
+      </ol>
+      <div class="pk-bsol" id="bSol" hidden>
+        <div class="pk-fig pk-fig-big" id="bFig"></div>
+        <ul class="pk-facts" id="bFacts"></ul>
+      </div>
+      <div class="pk-bctl">
+        <button type="button" class="btn primary big" id="bNext">Weiter ▶</button>
+        <button type="button" class="btn big" id="bNew">Neue Gleichung</button>
+        <button type="button" class="btn big" id="bFull">Vollbild</button>
+      </div>
+      <details class="pk-own"><summary>Eigene Gleichung zeigen</summary>
+        <p>f(x) = a(x − d)² + e &nbsp; <label>a <input id="oa" inputmode="decimal" value="1"></label> <label>d <input id="od" inputmode="decimal" value="0"></label> <label>e <input id="oe" inputmode="decimal" value="0"></label> <button type="button" class="btn" id="oGo">Zeigen</button></p>
+      </details>
+      <p class="pk-keys">Tastatur: <kbd>Leertaste</kbd> oder <kbd>→</kbd> weiter · <kbd>N</kbd> neue Gleichung · <kbd>F</kbd> Vollbild</p>
+    </div>
+  </section>
+  </main>
+</div>
+<footer><div class="wrap">Lernpfad quadratische Funktionen · Mathematik 10 E-Kurs · passend zu den Bausteinen 1–8 der Unterrichtseinheit · <a href="links.html">↗ Weitere Seiten zum Üben</a></div></footer>
+<script src="assets/kopf.js?v=b1346203"></script>
+<style>
+.stdfuss{display:block;clear:both;margin:32px 0 0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(128,128,128,.35);font:12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;text-align:left;position:relative;z-index:1}
+.stdfuss *{box-sizing:border-box}
+.stdfuss p{margin:0 0 8px;max-width:72ch}
+.stdfuss .stdfuss-row{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.stdfuss .stdfuss-row button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:5px 0;min-height:30px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.stdfuss .stdfuss-row button::before{content:"";border:4.5px solid transparent;border-left:6px solid currentColor;border-right:0;transition:transform .15s}
+.stdfuss .stdfuss-row button[aria-expanded="true"]::before{transform:rotate(90deg)}
+.stdfuss .stdfuss-row button[aria-expanded="true"]{text-decoration:underline;text-underline-offset:3px}
+.stdfuss .stdfuss-panel{max-width:72ch;margin-top:4px}
+.stdfuss .stdfuss-panel[hidden]{display:none}
+.stdfuss ul{margin:4px 0 8px;padding-left:20px}
+.stdfuss li{margin:3px 0}
+.stdfuss a{color:inherit;text-decoration:underline}
+.stdfuss .stdfuss-hint{opacity:.75;font-size:12px}
+</style>
+<footer class="stdfuss" lang="de">
+<p>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
+<div class="stdfuss-row">
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p1">Datenschutz</button>
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p2">Impressum</button>
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p3">Schriftlizenzen</button>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p1" hidden>
+<ul>
+<li><b>Keine Datensammlung:</b> Diese Seite erhebt keine personenbezogenen Daten. Keine Anmeldung, keine Cookies, kein Tracking, keine Formulare, die Daten verschicken.</li>
+<li><b>Speicherung nur im Browser:</b> Fortschritt und Eingaben werden höchstens im Speicher deines Browsers auf diesem Gerät abgelegt (localStorage) und nicht übertragen. Du kannst sie in den Einstellungen deines Browsers löschen.</li>
+<li><b>Hosting:</b> Die Seite liegt bei GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf technisch notwendige Daten wie deine IP-Adresse. <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a></li>
+<li><b>Nichts von fremden Servern:</b> Schriften, Skripte und Bilder werden von dieser Seite selbst geladen.</li>
+<li><b>Deine Rechte:</b> Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</li>
+<li><b>Verantwortlich:</b> siehe Impressum.</li>
+<li><b>Datenschutzbeauftragter:</b> datenschutz nord GmbH, Konsul-Smidt-Straße 88, 28217 Bremen, office@datenschutz-nord.de</li>
+</ul> <a href="datenschutz.html">Ausführliche Fassung</a>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p2" hidden>
+<p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schule.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p3" hidden>
+<p>Alle Schriften werden von dieser Seite selbst geladen, ohne Verbindung zu Google oder anderen Schriftdiensten. Sie stehen unter der SIL Open Font License 1.1 und wurden nicht verändert.</p>
+<ul><li><b>Atkinson Hyperlegible</b> – Copyright 2020 Braille Institute of America, Inc.</li><li><b>Bricolage Grotesque</b> – Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)</li><li><b>JetBrains Mono</b> – Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)</li></ul>
+<a href="assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a> (öffnet in neuem Tab)
+</div>
+<noscript><style>.stdfuss .stdfuss-panel[hidden]{display:block}.stdfuss .stdfuss-row{display:none}</style></noscript>
+<script>(function(){var b=document.querySelectorAll('.stdfuss-row button');b.forEach(function(x){x.addEventListener('click',function(){var on=x.getAttribute('aria-expanded')!=='true';b.forEach(function(y){y.setAttribute('aria-expanded','false');document.getElementById(y.getAttribute('aria-controls')).hidden=true;});if(on){x.setAttribute('aria-expanded','true');document.getElementById(x.getAttribute('aria-controls')).hidden=false;}});});})();</script>
+</footer>
+</body>
+</html>
