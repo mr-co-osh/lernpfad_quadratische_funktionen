@@ -88,7 +88,7 @@
   const I = [document.getElementById('i1'), document.getElementById('i2'), document.getElementById('i3')];
   function setLabels(labels){ L.forEach((l,i)=>{ if(labels[i]){ l.hidden=false; l.firstChild.textContent = labels[i]; } else { l.hidden=true; } }); }
   function gen(){
-    let q, sol, labels, way;
+    let q, sol, labels, way, wayHtml = null;
     if(type==='lin2p' || type==='linang'){
       const m = pick([-3,-2,-1.5,-1,-0.5,0.5,1,1.5,2,3]), b = rnd(-6,6);
       const f = x => m*x + b, lin = (mm,bb) => 'y = ' + fmt(mm) + 'x ' + (bb<0?'− ':'+ ') + fmt(Math.abs(bb));
@@ -117,7 +117,7 @@
       q = 'Gib den Scheitelpunkt an:  ' + spfText(a,d,e); sol = [d,e]; labels=['xₛ =','yₛ =']; way = 'Aus f(x) = a(x − d)² + e liest man S(d|e) ab. Hier: S(' + fmt(d) + '|' + fmt(e) + '). Achtung Vorzeichen bei d!';
     } else if(type==='nf'){
       const a = pick([-2,-1,-0.5,0.5,1,2]), d = rnd(-5,5), e = rnd(-6,6), b = -2*a*d, c = a*d*d+e;
-      q = 'Berechne den Scheitelpunkt:  ' + nfText(a,b,c); sol = [d,e]; labels=['xₛ =','yₛ =']; way = 'xₛ = −b : (2a) = ' + fmt(-b) + ' : ' + fmt(2*a) + ' = ' + fmt(d) + ';  yₛ = f(' + fmt(d) + ') = ' + fmt(e);
+      q = 'Berechne den Scheitelpunkt:  ' + nfText(a,b,c); sol = [d,e]; labels=['xₛ =','yₛ =']; way = 'xₛ = −b : (2a) = ' + fmt(-b) + ' : ' + fmt(2*a) + ' = ' + fmt(d) + ';  yₛ = f(' + fmt(d) + ') = ' + fmt(e); var FR=function(n,m){return '<span class="fr"><span>'+n+'</span><span>'+m+'</span></span>'}; wayHtml = 'xₛ = ' + FR('−b','2a') + ' = ' + FR(fmt(-b),fmt(2*a)) + ' = ' + fmt(d) + ';  yₛ = f(' + fmt(d) + ') = ' + fmt(e);
     } else if(type==='pq'){
       let x1 = rnd(-7,6), x2 = rnd(-6,7); if(x1>x2) [x1,x2]=[x2,x1];
       const p = -(x1+x2), qq = x1*x2;
@@ -133,7 +133,7 @@
       const a = pick([-2,-1,1,2,0.5]), d = rnd(-4,4) || 1, e = rnd(-5,5);
       q = 'Forme in ax² + bx + c um:  ' + spfText(a,d,e); sol = [a, -2*a*d, a*d*d+e]; labels=['a =','b =','c =']; way = 'Binomische Formel anwenden: ' + nfText(1,-2*d,d*d).replace('f(x) = ','') + ', dann mit ' + fmt(a) + ' multiplizieren und ' + fmt(e) + ' addieren → ' + nfText(a,-2*a*d,a*d*d+e);
     }
-    cur = {sol, way}; tq.textContent = q; setLabels(labels); I.forEach(i=>i.value=''); tfb.hidden = true; I[0].focus({preventScroll:true});
+    cur = {sol, way, wayHtml}; tq.textContent = q; setLabels(labels); I.forEach(i=>i.value=''); tfb.hidden = true; I[0].focus({preventScroll:true});
   }
   document.querySelectorAll('.ttabs button[data-t]').forEach(bt => bt.addEventListener('click', () => {
     document.querySelectorAll('.ttabs button[data-t]').forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -148,7 +148,7 @@
     const ok = vals.every((v,i)=>Math.abs(v-cur.sol[i]) < 0.011);
     total++; if(ok) right++;
     tfb.hidden = false; tfb.className = 'fb ' + (ok?'ok':'no');
-    tfb.textContent = (ok ? 'Richtig! ' : 'Noch nicht. ') + 'Lösungsweg: ' + cur.way;
+    if (cur.wayHtml) tfb.innerHTML = (ok ? 'Richtig! ' : 'Noch nicht. ') + 'Lösungsweg: ' + cur.wayHtml; else tfb.textContent = (ok ? 'Richtig! ' : 'Noch nicht. ') + 'Lösungsweg: ' + cur.way;
     document.getElementById('tscore').textContent = 'Richtig: ' + right + ' von ' + total;
   });
 

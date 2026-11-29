@@ -65,20 +65,120 @@
       <div class="block">
         <h3>Beispiel (ZAP 2023)</h3>
         <p>Wasserstrahl <span class="m">f(x) = −0,08x² + 1,6x + 98</span>:</p>
-        <ol class="steps"><li><span>xₛ = −1,6 : (2 · (−0,08)) = −1,6 : (−0,16) = 10</span></li><li><span>yₛ = f(10) = −8 + 16 + 98 = 106</span></li><li><span><b>S(10|106)</b> → höchster Punkt in 106 cm Höhe</span></li></ol>
+        <ol class="steps"><li><span>xₛ = <span class="fr"><span>−1,6</span><span>2 · (−0,08)</span></span> = <span class="fr"><span>−1,6</span><span>−0,16</span></span> = 10</span></li><li><span>yₛ = f(10) = −8 + 16 + 98 = 106</span></li><li><span><b>S(10|106)</b> → höchster Punkt in 106 cm Höhe</span></li></ol>
       </div>
     </div>
-    <!-- NFSPF --><div class="block" id="w5spf" style="margin-top:16px;border-left:4px solid var(--blue)"><h3>Normalform → Scheitelpunktform in 3 Schritten</h3>
-      <ol class="steps">
-        <li><span><b>x<sub>S</sub> berechnen:</b> x<sub>S</sub> = −b : (2a)</span></li>
-        <li><span><b>y<sub>S</sub> berechnen:</b> y<sub>S</sub> = f(x<sub>S</sub>) – x<sub>S</sub> in die Normalform einsetzen</span></li>
-        <li><span><b>a bleibt gleich:</b> f(x) = a(x − x<sub>S</sub>)² + y<sub>S</sub></span></li>
-      </ol>
-      <p style="margin-top:8px"><b>Beispiel:</b> f(x) = 2x² − 8x + 3</p>
-      <div class="eqg"><span class="eqlab">①</span><span class="eql">x<sub>S</sub></span><span class="eqo">=</span><span class="eqr">8 : (2 · 2) = 2</span><span class="eqn"></span><span class="eqlab">②</span><span class="eql">y<sub>S</sub></span><span class="eqo">=</span><span class="eqr">2 · 2² − 8 · 2 + 3 = −5</span><span class="eqn"></span><span class="eqlab">③</span><span class="eql">f(x)</span><span class="eqo">=</span><span class="eqr"><b>2(x − 2)² − 5</b></span><span class="eqn">a = 2 bleibt</span></div>
-      <p class="tip" style="margin-top:8px"><b>Probe / „Zeige, dass f und g gleich sind“:</b> Immer die Scheitelpunktform ausmultiplizieren: 2(x − 2)² − 5 = 2(x² − 4x + 4) − 5 = 2x² − 8x + 3 ✓</p>
-      <div class="sk-hint" style="margin-top:10px"><p><b>Üben mit neuen Zahlen:</b> Normalform → Scheitelpunktform</p><a class="btn primary" href="trainer.html#t-nfspf" data-goto-t="nfspf">Zum Trainer →</a></div>
-    </div><!-- /NFSPF -->
+    <!-- NFSPF --><div class="block" id="w5spf" style="margin-top:16px;border-left:4px solid var(--blue)"><h3>Scheitelpunkt in 4 Schritten</h3>
+<ol class="steps">
+<li><span><b>a, b, c ablesen</b> – erst nach ax² + bx + c sortieren. Das Vorzeichen gehört zur Zahl!</span></li>
+<li><span><b>x<sub>S</sub> berechnen:</b> x<sub>S</sub> = <span class="fr"><span>−b</span><span>2 · a</span></span> – mit Klammern einsetzen.</span></li>
+<li><span><b>y<sub>S</sub> berechnen:</b> y<sub>S</sub> = f(x<sub>S</sub>) – x<sub>S</sub> mit Klammern in f einsetzen.</span></li>
+<li><span><b>S angeben und prüfen:</b> a &gt; 0 → Tiefpunkt, a &lt; 0 → Hochpunkt. <b>Wie viele Nullstellen?</b> Scheitelpunktform: f(x) = a(x − x<sub>S</sub>)² + y<sub>S</sub> (a bleibt).</span></li>
+</ol>
+<p style="margin-top:8px"><b>Beispiel:</b> f(x) = 2x² − 8x + 3</p>
+<div class="eqg"><span class="eqlab">①</span><span class="eql">a</span><span class="eqo">=</span><span class="eqr">2,  b = −8,  c = 3</span><span class="eqn"></span><span class="eqlab">②</span><span class="eql">x<sub>S</sub></span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>−(−8)</span><span>2 · 2</span></span> = <span class="fr"><span>8</span><span>4</span></span> = 2</span><span class="eqn"></span><span class="eqlab">③</span><span class="eql">y<sub>S</sub></span><span class="eqo">=</span><span class="eqr">f(2) = 8 − 16 + 3 = −5</span><span class="eqn"></span><span class="eqlab">④</span><span class="eql">S</span><span class="eqo">=</span><span class="eqr"><b>S(2 | −5)</b>, Tiefpunkt</span><span class="eqn"></span><span class="eqlab"></span><span class="eql">f(x)</span><span class="eqo">=</span><span class="eqr"><b>2(x − 2)² − 5</b></span><span class="eqn"></span></div>
+<p class="tip" style="margin-top:8px"><b>Nullstellen nicht vergessen:</b> Nullstellen sind die x-Werte, an denen der Graph die x-Achse schneidet (dort ist y = 0). Hier liegt S <b>unter</b> der x-Achse und die Parabel ist nach <b>oben</b> geöffnet → <b>zwei Nullstellen</b>. Die gleich hohen Punkte (0 | c) sind meistens <b>keine</b> Nullstellen.</p>
+<p class="tip" style="margin-top:8px"><b>Probe / „Zeige, dass f und g gleich sind“:</b> Immer die Scheitelpunktform ausmultiplizieren: 2(x − 2)² − 5 = 2(x² − 4x + 4) − 5 = 2x² − 8x + 3 ✓</p>
+
+<div class="vt" id="vt">
+<h3 style="margin-top:14px">Scheitelpunkt-Trainer – Schritt für Schritt</h3>
+<div class="vt-lv"><span>Stufe:</span><button type="button" data-l="1" aria-pressed="true">a = 1</button><button type="button" data-l="2" aria-pressed="false">a ≠ 1</button><button type="button" data-l="3" aria-pressed="false">Dezimalzahlen (ZAP)</button><button type="button" class="vt-new" id="vtNew">Neue Aufgabe ↻</button></div>
+<div class="vt-eq" id="vtEq"></div>
+<div class="vt-st" data-s="1"><b>① a, b, c ablesen</b><div class="vt-in">a = <input id="vta" inputmode="decimal"> b = <input id="vtb" inputmode="decimal"> c = <input id="vtc" inputmode="decimal"> <button type="button" class="btn" data-chk="1">Prüfen</button></div><p class="vt-fb" id="vtf1"></p></div>
+<div class="vt-st" data-s="2"><b>② x<sub>S</sub> berechnen</b><div class="vt-in">x<sub>S</sub> = <span id="vtfr"></span> = <input id="vtx" inputmode="decimal"> <button type="button" class="btn" data-chk="2">Prüfen</button></div><p class="vt-fb" id="vtf2"></p></div>
+<div class="vt-st" data-s="3"><b>③ y<sub>S</sub> berechnen</b><div class="vt-in">y<sub>S</sub> = f(<span id="vtxs"></span>) = <input id="vty" inputmode="decimal"> <button type="button" class="btn" data-chk="3">Prüfen</button></div><p class="vt-fb" id="vtf3"></p></div>
+<div class="vt-st" data-s="4"><b>④ S angeben und prüfen</b><div class="vt-in"><span class="vt-o" data-g="tp"><button type="button" data-v="t">Tiefpunkt</button><button type="button" data-v="h">Hochpunkt</button></span> <span class="vt-o" data-g="ns">Nullstellen: <button type="button" data-v="0">keine</button><button type="button" data-v="1">eine</button><button type="button" data-v="2">zwei</button></span> <button type="button" class="btn" data-chk="4">Prüfen</button></div><p class="vt-fb" id="vtf4"></p></div>
+<p class="vt-score" id="vtScore"></p>
+</div>
+<style>
+.vt{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.vt-lv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;font-size:14px}
+.vt-lv button,.vt-o button{font:inherit;font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--fg);cursor:pointer}
+.vt-lv button[aria-pressed="true"],.vt-o button[aria-pressed="true"]{border:2px solid var(--blue);background:var(--blue-soft);font-weight:700}
+.vt-lv .vt-new{margin-left:auto;border-color:var(--green);color:var(--green);font-weight:700}
+.vt-eq{font-family:var(--f-mono);font-weight:600;font-size:clamp(20px,5vw,28px);text-align:center;padding:6px 0 12px}
+.vt-st{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--bg);display:none}
+.vt-st.on{display:block}
+.vt-st.ok{border-color:var(--green)}
+.vt-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:17px}
+.vt-in input{width:4.6em;font:inherit;font-size:17px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--fg);text-align:center}
+.vt-fb{margin:6px 0 0;font-size:15px;min-height:1px}
+.vt-fb.ok{color:var(--green);font-weight:700}
+.vt-fb.no{color:var(--red)}
+.vt-o{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vt-score{color:var(--muted);font-size:14px;margin:4px 0 0}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var lv=1,P=null,ok=0,done=0,sel={};
+  function fmt(x){x=Math.round(x*1000)/1000;return String(x).replace('.',',').replace('-','−')}
+  function br(x){return x<0?'('+fmt(x)+')':fmt(x)}
+  function num(v){v=(v||'').trim().replace(/[−–]/g,'-').replace(',','.');if(v===''||v==='-')return null;var n=Number(v);return isNaN(n)?null:n}
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function rng(a,b){var r=[];for(var i=a;i<=b;i++)r.push(i);return r}
+  function term(a,b,c){
+    var s='f(x) = '+(a===1?'':a===-1?'−':fmt(a))+'x²';
+    if(b) s+=(b>0?' + ':' − ')+(Math.abs(b)===1?'':fmt(Math.abs(b)))+'x';
+    if(c) s+=(c>0?' + ':' − ')+fmt(Math.abs(c));
+    return s;
+  }
+  function gen(){
+    var a,xs,c;
+    if(lv===1){a=1;xs=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);c=pick(rng(-6,10));}
+    else if(lv===2){a=pick([-1,2,-2,3,-3,-1]);xs=pick([-3,-2,-1,1,2,3]);c=pick(rng(-5,8));}
+    else {a=pick([-0.5,0.5,-0.25,0.25,-0.1,-0.2,-0.08]);xs=pick([2,3,4,5,6,8,10]);c=pick([1.5,2,2.5,0.5,1.8,3,1.2]);}
+    var b=Math.round(-2*a*xs*1000)/1000, ys=Math.round((a*xs*xs+b*xs+c)*1000)/1000;
+    if(ys===0&&Math.random()<0.5) c+=1;
+    ys=Math.round((a*xs*xs+b*xs+c)*1000)/1000;
+    return {a:a,b:b,c:c,xs:xs,ys:ys};
+  }
+  function show(k){document.querySelectorAll('#vt .vt-st').forEach(function(e){var s=+e.dataset.s;e.classList.toggle('on',s<=k);if(s>k)e.classList.remove('ok')})}
+  function fb(i,t,good){var e=$('vtf'+i);e.innerHTML=t;e.className='vt-fb '+(good?'ok':'no')}
+  function neu(){P=gen();sel={};$('vtEq').textContent=term(P.a,P.b,P.c);
+    ['vta','vtb','vtc','vtx','vty'].forEach(function(i){$(i).value=''});
+    for(var i=1;i<=4;i++){$('vtf'+i).textContent='';$('vtf'+i).className='vt-fb'}
+    document.querySelectorAll('#vt .vt-o button').forEach(function(b){b.setAttribute('aria-pressed','false')});
+    show(1);}
+  var near=function(x,y){return x!==null&&Math.abs(x-y)<0.011};
+  function chk(k){
+    if(k===1){
+      var a=num($('vta').value),b=num($('vtb').value),c=num($('vtc').value),msg=[];
+      if(!near(a,P.a)) msg.push(P.a===1||P.a===-1?'a: Steht vor dem x² keine Zahl, ist a = '+fmt(P.a)+'.':'a: Das ist die Zahl vor dem x² – mit Vorzeichen.');
+      if(!near(b,P.b)) msg.push('b: Das ist die Zahl vor dem x'+(P.b<0?' – das Minus gehört dazu':'')+'.');
+      if(!near(c,P.c)) msg.push('c: Das ist die Zahl ohne x'+(P.c<0?' – mit Minus':'')+(P.c===0?' (fehlt sie, ist c = 0)':'')+'.');
+      if(msg.length){fb(1,msg.join('<br>'),false);return}
+      fb(1,'✓ Richtig abgelesen.',true);$('vtfr').innerHTML='<span class="fr"><span>−'+br(P.b)+'</span><span>2 · '+br(P.a)+'</span></span>';show(2);
+    } else if(k===2){
+      var x=num($('vtx').value);
+      if(!near(x,P.xs)){fb(2,(x!==null&&near(-x,P.xs)?'Vorzeichen prüfen: −('+fmt(P.b)+') = '+fmt(-P.b)+'. ':'')+'Rechne '+fmt(-P.b)+' : '+fmt(2*P.a)+'. Im Taschenrechner die Klammer um 2 · a nicht vergessen!',false);return}
+      fb(2,'✓ x<sub>S</sub> = '+fmt(P.xs),true);$('vtxs').textContent=fmt(P.xs);show(3);
+    } else if(k===3){
+      var y=num($('vty').value);
+      if(!near(y,P.ys)){fb(3,'Setze x = '+fmt(P.xs)+' mit Klammern ein: '+(P.a===1?'':fmt(P.a)+' · ')+br(P.xs)+'² '+(P.b<0?'− ':'+ ')+fmt(Math.abs(P.b))+' · '+br(P.xs)+(P.c?(P.c<0?' − ':' + ')+fmt(Math.abs(P.c)):'')+'. Achtung: '+br(P.xs)+'² ist positiv.',false);return}
+      fb(3,'✓ y<sub>S</sub> = '+fmt(P.ys)+' → S('+fmt(P.xs)+' | '+fmt(P.ys)+')',true);show(4);
+    } else {
+      var tp=P.a>0?'t':'h', ns=P.ys===0?1:((P.a>0)===(P.ys<0)?2:0), m=[];
+      if(sel.tp!==tp) m.push(P.a>0?'a = '+fmt(P.a)+' ist positiv: nach oben geöffnet → Tiefpunkt.':'a = '+fmt(P.a)+' ist negativ: nach unten geöffnet → Hochpunkt.');
+      if(sel.ns===undefined||+sel.ns!==ns) m.push('Nullstellen: S liegt '+(P.ys>0?'über':P.ys<0?'unter':'auf')+' der x-Achse, die Parabel ist nach '+(P.a>0?'oben':'unten')+' geöffnet → '+['keine','eine','zwei'][ns]+'.');
+      done++;
+      if(m.length){fb(4,m.join('<br>'),false);$('vtScore').textContent='Geschafft: '+ok+' von '+done;return}
+      ok++;
+      var spf=(P.a===1?'':P.a===-1?'−':fmt(P.a))+'(x '+(P.xs<0?'+ '+fmt(-P.xs):'− '+fmt(P.xs))+')²'+(P.ys?(P.ys<0?' − ':' + ')+fmt(Math.abs(P.ys)):'');
+      fb(4,'✓ '+(tp==='t'?'Tiefpunkt':'Hochpunkt')+', '+['keine Nullstelle','eine Nullstelle','zwei Nullstellen'][ns]+'. Scheitelpunktform: f(x) = '+spf,true);
+      $('vtScore').textContent='Geschafft: '+ok+' von '+done+' – weiter mit „Neue Aufgabe ↻“';
+    }
+  }
+  document.querySelectorAll('#vt [data-chk]').forEach(function(b){b.addEventListener('click',function(){chk(+b.dataset.chk)})});
+  document.querySelectorAll('#vt .vt-o').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});sel[g.dataset.g]=b.dataset.v})});
+  document.querySelectorAll('#vt .vt-lv [data-l]').forEach(function(b){b.addEventListener('click',function(){lv=+b.dataset.l;document.querySelectorAll('#vt .vt-lv [data-l]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});neu()})});
+  $('vtNew').addEventListener('click',neu);
+  document.querySelectorAll('#vt input').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){var s=i.closest('.vt-st');chk(+s.dataset.s)}})});
+  neu();
+})();
+</script>
+<div class="sk-hint" style="margin-top:10px"><p><b>Noch mehr üben:</b> Normalform → Scheitelpunktform</p><a class="btn primary" href="trainer.html#t-nfspf" data-goto-t="nfspf">Zum Trainer →</a></div>
+</div><!-- /NFSPF -->
     <div class="block warn" style="margin-top:16px"><h3>Typische Fehler</h3>
       <ul><li>Minus vor der Klammer nicht verteilt: −(x − 2)² + 4 = −(x² − 4x + 4) + 4 = −x² + 4x.</li><li>„Maximale Höhe“ mit xₛ beantwortet. Gefragt ist der y-Wert yₛ.</li></ul></div>
     <!-- XP5-START --><div class="xp-wrap xp-link"><p style="margin:0 0 4px;font-family:var(--f-display);font-weight:700;font-size:19px">🔍 Entdecken: Normalform und Scheitelpunkt</p><p style="margin:0 0 10px">Erst die Aufgabe „Muster entdecken“ auf dem Aufgabenblatt rechnen. Dein Ergebnis ist der Schlüssel für die Entdecken-Seite.</p><a class="btn" href="https://mr-co-osh.github.io/lernpfad_quadratische_funktionen/entdecken/b5.html" target="_blank" rel="noopener" style="display:inline-block;padding:8px 16px;border-radius:8px;background:var(--green);color:#fff;font-weight:700;text-decoration:none">Entdecken-Seite öffnen ↗</a></div><!-- XP5-END -->
@@ -87,10 +187,10 @@
         <div class="task"><p>(ZAP 2025) Forme in die Normalform um: <span class="m">f(x) = −(x − 2)² + 4</span></p><details><summary>Lösung</summary><div class="sol">−(x² − 4x + 4) + 4 = −x² + 4x</div></details></div>
       </div>
       <div class="lvlcol medium"><span class="lvl">Medium</span>
-        <div class="task"><p>Berechne den Scheitelpunkt: <span class="m">f(x) = 0,5x² + 3x + 2</span></p><details><summary>Lösung</summary><div class="sol fsteps"><div class="eqg"><span class="eqlab"></span><span class="eql">xₛ</span><span class="eqo">=</span><span class="eqr">−3 : (2 · 0,5)</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr">−3</span><span class="eqn"></span></div><div class="eqg"><span class="eqlab"></span><span class="eql">f(−3)</span><span class="eqo">=</span><span class="eqr">0,5 · 9 − 9 + 2</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr">−2,5</span><span class="eqn"></span></div><p>→ S(−3|−2,5)</p></div></details></div>
+        <div class="task"><p>Berechne den Scheitelpunkt: <span class="m">f(x) = 0,5x² + 3x + 2</span></p><details><summary>Lösung</summary><div class="sol fsteps"><div class="eqg"><span class="eqlab"></span><span class="eql">xₛ</span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>−3</span><span>2 · 0,5</span></span></span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr">−3</span><span class="eqn"></span></div><div class="eqg"><span class="eqlab"></span><span class="eql">f(−3)</span><span class="eqo">=</span><span class="eqr">0,5 · 9 − 9 + 2</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr">−2,5</span><span class="eqn"></span></div><p>→ S(−3|−2,5)</p></div></details></div>
       </div>
       <div class="lvlcol spicy"><span class="lvl">Spicy</span>
-        <div class="task"><p>(ZAP 2024) Basketball: <span class="m">f(x) = −0,6x² + 2,5x + 2,3</span>. Wie hoch fliegt der Ball maximal?</p><details><summary>Lösung</summary><div class="sol fsteps"><div class="eqg"><span class="eqlab"></span><span class="eql">xₛ</span><span class="eqo">=</span><span class="eqr">−2,5 : (2 · (−0,6))</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr">−2,5 : (−1,2)</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">≈</span><span class="eqr">2,08</span><span class="eqn"></span></div><div class="eqg"><span class="eqlab"></span><span class="eql">f(2,08)</span><span class="eqo">=</span><span class="eqr">−0,6 · 2,08² + 2,5 · 2,08 + 2,3</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">≈</span><span class="eqr">4,90</span><span class="eqn"></span></div><p>→ etwa 4,9 m</p></div></details></div>
+        <div class="task"><p>(ZAP 2024) Basketball: <span class="m">f(x) = −0,6x² + 2,5x + 2,3</span>. Wie hoch fliegt der Ball maximal?</p><details><summary>Lösung</summary><div class="sol fsteps"><div class="eqg"><span class="eqlab"></span><span class="eql">xₛ</span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>−2,5</span><span>2 · (−0,6)</span></span></span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>−2,5</span><span>−1,2</span></span></span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">≈</span><span class="eqr">2,08</span><span class="eqn"></span></div><div class="eqg"><span class="eqlab"></span><span class="eql">f(2,08)</span><span class="eqo">=</span><span class="eqr">−0,6 · 2,08² + 2,5 · 2,08 + 2,3</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">≈</span><span class="eqr">4,90</span><span class="eqn"></span></div><p>→ etwa 4,9 m</p></div></details></div>
       </div>
     </div>
   
@@ -100,7 +200,7 @@
   </main>
 </div>
 <footer><div class="wrap">Lernpfad quadratische Funktionen · Mathematik 10 E-Kurs · passend zu den Bausteinen 1–8 der Unterrichtseinheit · <a href="links.html">↗ Weitere Seiten zum Üben</a></div></footer>
-<script src="assets/app.js?v=983b11eb"></script>
+<script src="assets/app.js?v=5eb3ba42"></script>
 <script src="assets/schritt-trainer.js?v=983b11eb"></script>
 <script src="assets/explorer.js?v=983b11eb"></script>
 <style>
