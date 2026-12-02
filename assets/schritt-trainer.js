@@ -214,6 +214,10 @@ if(document.getElementById('stArea')){
     document.querySelectorAll('#stTabs button').forEach(b => b.addEventListener('click', () => setType(b.dataset.st)));
     document.addEventListener('click', e => { const a = e.target.closest('a[data-st]'); if(a) setTimeout(() => setType(a.dataset.st), 0); });
     window.bbTrainer = {GEN, setType};
-    fresh();
+    var _q = new URLSearchParams(location.search).get('st');
+    if (_q && GEN[_q]) {
+      setType(_q);
+      setTimeout(function(){ var el = document.getElementById('stTabs'); if (el) el.scrollIntoView({block:'start'}); }, 60);
+    } else fresh();
   })();
 }
