@@ -508,3 +508,18 @@ footer:not(.stdfuss){padding-block:14px 10px}
 .ptabs button[aria-selected="true"]{border-color:var(--blue)}
 .lvlcol>.task{border:0;border-top:1px dashed var(--frame)}
 .unit-head{border-bottom:2px solid var(--fg)}
+
+/* Kleine Parabel-Labore (ein Regler) */
+.plab .mini-eq{font-family:var(--f-mono);font-size:22px;font-weight:600;color:var(--blue);margin:0 0 8px;text-align:center}
+.plab .mini-cv{display:block;width:100%;max-width:520px;height:min(62vw,340px);margin:0 auto;border:1px solid var(--line);border-radius:8px}
+.plab .mini-ctl{display:flex;align-items:center;gap:10px;max-width:520px;margin:12px auto 0}
+.plab .mini-ctl .btn{min-width:48px;min-height:48px;font-size:24px;font-weight:700;padding:0;justify-content:center}
+.plab .mini-l{flex:1;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px;font-family:var(--f-mono);font-size:18px}
+.plab .mini-l b{min-width:3.2ch;text-align:right;color:var(--blue)}
+.plab input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.plab .mini-say{max-width:520px;margin:10px auto 0;font-weight:600}
+.plab .mini-key{max-width:520px;margin:6px auto 0;font-size:14px;color:var(--muted)}
+.plab .mini-key span{display:inline-block;width:18px;height:0;border-top:3px solid var(--blue);vertical-align:middle;margin-right:3px}
+.plab .mini-key .k1{border-top:2px dashed var(--muted)}
+.plab .mini-key .k3,.mini .mini-key .k4{width:10px;height:10px;border:0;border-radius:50%;background:var(--red)}
+.plab .mini-key .k4{background:var(--green)}
