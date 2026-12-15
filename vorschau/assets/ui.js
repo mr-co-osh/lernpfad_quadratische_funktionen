@@ -121,8 +121,8 @@
         show(0, false);
       }
     }
-    var pr = document.querySelector('#pan-u .practice');
-    if (pr) {
+    [].slice.call(document.querySelectorAll('#pan-u .practice, .fuev-sol .practice')).forEach(function (pr) {
+      var always = !!pr.closest('.fuev-sol');
       var cols = [].slice.call(pr.querySelectorAll(':scope > .lvlcol'));
       if (cols.length > 1) {
         var lv = document.createElement('div'); lv.className = 'lvltabs'; lv.setAttribute('role', 'group'); lv.setAttribute('aria-label', 'Schwierigkeit');
@@ -133,14 +133,27 @@
           b.addEventListener('click', function () { pick(j); });
           lv.appendChild(b);
         });
-        pr.parentNode.insertBefore(lv, pr); pr.classList.add('has-lvl');
+        pr.parentNode.insertBefore(lv, pr); pr.classList.add('has-lvl'); if (always) { pr.classList.add('lvl-all'); lv.classList.add('lvl-all'); }
         function pick(j) {
           cols.forEach(function (c, k) { c.classList.toggle('lvl-off', k !== j); });
           [].slice.call(lv.children).forEach(function (b, k) { b.setAttribute('aria-pressed', k === j ? 'true' : 'false'); });
         }
         pick(0);
       }
-    }
+    });
+    // Lösungen: Knopf-Text „Lösung zeigen / ausblenden“
+    [].slice.call(document.querySelectorAll('.fuev-sol details')).forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s || s.querySelector('.solbtn')) return;
+      // Abbildungen gehören zur Aufgabe: sichtbar machen, auch wenn die Lösung zu ist
+      var sol = d.querySelector('.sol'), im = sol && sol.firstElementChild && sol.firstElementChild.tagName === 'IMG' ? sol.firstElementChild : null;
+      var q = document.createElement('span'); q.className = 'sq';
+      while (s.firstChild) q.appendChild(s.firstChild);
+      if (im) { var fig = document.createElement('span'); fig.className = 'task-img'; fig.appendChild(im); q.appendChild(fig); }
+      s.appendChild(q);
+      var b = document.createElement('span'); b.className = 'solbtn'; b.textContent = 'Lösung zeigen';
+      s.appendChild(b);
+      d.addEventListener('toggle', function () { b.textContent = d.open ? 'Lösung ausblenden' : 'Lösung zeigen'; });
+    });
   }
   function init() { build(); tabs(); steps(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
