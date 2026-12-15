@@ -167,7 +167,7 @@ if(document.getElementById('stArea')){
       h += '</div>';
       if(!cur) h += '<p class="st-fin">Ergebnis: ' + task.fin + '</p>';
       area.innerHTML = h;
-      form.querySelectorAll('button[type="submit"], #stHint').forEach(b => b.hidden = !cur);
+      form.querySelectorAll('button[type="submit"], #stHint, #stNeg').forEach(b => b.hidden = !cur);
       show.hidden = !cur || tries < 2;
       q.innerHTML = cur ? '<b>Schritt ' + (idx + 1) + ' von ' + slots.length + ':</b> ' + cur.q : '';
       const inp = document.getElementById('stIn'); if(inp) inp.focus({preventScroll:true});
@@ -204,8 +204,20 @@ if(document.getElementById('stArea')){
     });
     document.getElementById('stHint').addEventListener('click', () => { const s = slots[idx]; if(!s) return; helped = true; fb.hidden = false; fb.className = 'fb'; fb.innerHTML = '<b>Tipp:</b> ' + s.h; });
     show.addEventListener('click', () => { helped = true; const s = slots[idx]; next(); fb.className = 'fb'; fb.innerHTML = 'Lösung: <b>' + SH[s.f](s.a).trim() + '</b>. Weiter geht es mit dem nächsten Schritt.'; });
-    area.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'stIn'){ e.preventDefault(); form.requestSubmit(); } });
+    area.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'stIn'){ e.preventDefault(); if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', {cancelable:true})); } });
     document.getElementById('stNew').addEventListener('click', fresh);
+    // Minus-Taste: Auf Tablet- und Handy-Tastaturen für Zahlen fehlt oft das Minus.
+    const neg = document.getElementById('stNeg');
+    if(neg){
+      neg.addEventListener('pointerdown', e => e.preventDefault());
+      neg.addEventListener('click', () => {
+        const inp = document.getElementById('stIn'); if(!inp) return;
+        const v = inp.value.trim();
+        inp.value = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, '') : '-' + v;
+        inp.focus({preventScroll:true});
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch(e) {}
+      });
+    }
     function setType(t){
       type = t;
       document.querySelectorAll('#stTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === t ? 'true' : 'false'));

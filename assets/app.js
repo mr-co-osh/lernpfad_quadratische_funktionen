@@ -357,7 +357,8 @@
     // BB-ROUTE-START
     if(view === 'basis'){
       const bl = Array.from(document.querySelectorAll('#basis .bb-sol'));
-      const b = (target && target.closest('.bb-sol')) || bl[0];
+      let stQ = null; try { stQ = new URLSearchParams(location.search).get('st'); } catch(e) {}
+      const b = (target && target.closest('.bb-sol')) || (stQ && !h && document.getElementById('bbTrainer')) || bl[0];
       bl.forEach(x => x.hidden = x !== b);
       document.querySelectorAll('#bbChips .skchip').forEach(c => c.setAttribute('aria-current', c.dataset.bb === b.id ? 'true' : 'false'));
       const ch = document.getElementById('bbChips').getBoundingClientRect();
@@ -632,7 +633,7 @@
       fb.hidden = false; fb.className = 'fb'; fb.innerHTML = '✗ Noch nicht. <b>Tipp:</b> ' + s.h;
       show.hidden = tries < 2; inp.select();
     });
-    area.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'gtIn'){ e.preventDefault(); form.requestSubmit(); } });
+    area.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'gtIn'){ e.preventDefault(); if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', {cancelable:true})); } });
     hintBtn.addEventListener('click', () => {
       helped = true; fb.hidden = false; fb.className = 'fb';
       if(mode === 'free'){ const r0 = task.rows[0]; fb.innerHTML = '<b>Tipp:</b> Beginne mit: ' + r0.n + (type === 'quad' && task.sol.length === 2 && task.sol[0] !== 0 ? '. Denk an die zweite Lösung!' : '.'); return; }

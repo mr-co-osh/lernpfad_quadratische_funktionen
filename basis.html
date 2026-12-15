@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Basis-Blöcke – Lernpfad quadratische Funktionen</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4 Q16 52 28 4' fill='none' stroke='%23144FCF' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=983b11eb">
+<link rel="stylesheet" href="assets/style.css?v=8d1ffe50">
+<script src="assets/ui.js?v=2cdbd4e7"></script>
 </head>
 <body>
 <header class="hero mini" id="top">
@@ -112,13 +113,14 @@
     </div>
     <div class="bb-sol" id="bbTrainer">
       <h3 class="bb-title">Schritt-Trainer</h3>
-      <p class="bb-when">Du rechnest immer nur einen kleinen Schritt. Das Kästchen mit dem Cursor ist dran. Minus mit „-“ eingeben, Kommazahlen mit Komma oder Punkt.</p>
+      <p class="bb-when">Du rechnest immer nur einen kleinen Schritt. Das Kästchen mit dem Cursor ist dran. Minus mit „-“ oder der Taste „± Minus“ eingeben, Kommazahlen mit Komma oder Punkt.</p>
       <div class="block trainer">
         <div class="ttabs" role="group" aria-label="Aufgabenart" id="stTabs"><button type="button" data-st="zk" aria-pressed="true">Zahl mal Klammer (BB1)</button><button type="button" data-st="kk" aria-pressed="false">Klammer mal Klammer (BB2)</button><button type="button" data-st="bin" aria-pressed="false">Binomische Formeln (BB3)</button><button type="button" data-st="gl" aria-pressed="false">Gleichungen (BB4)</button><button type="button" data-st="sf" aria-pressed="false">Sonderfälle (BB4)</button><button type="button" data-st="pq" aria-pressed="false">pq-Formel (BB5)</button><button type="button" data-st="fw" aria-pressed="false">Funktionswert mit Taschenrechner (BB6)</button></div>
         <div class="st-task" id="stTask"></div>
         <div class="st-area" id="stArea" aria-live="polite"></div>
         <form class="answers st-form" id="stForm">
           <p class="st-q" id="stQ"></p>
+          <button class="btn" type="button" id="stNeg" title="Minus vor die Zahl setzen oder entfernen" aria-label="Minus vor die Zahl setzen oder entfernen">± Minus</button>
           <button class="btn primary" type="submit">Prüfen</button>
           <button class="btn" type="button" id="stHint">Tipp</button>
           <button class="btn" type="button" id="stShow" hidden>Lösung zeigen</button>
@@ -133,8 +135,8 @@
   </main>
 </div>
 <footer><div class="wrap">Lernpfad quadratische Funktionen · Mathematik 10 E-Kurs · passend zu den Bausteinen 1–8 der Unterrichtseinheit · <a href="links.html">↗ Weitere Seiten zum Üben</a></div></footer>
-<script src="assets/app.js?v=5eb3ba42"></script>
-<script src="assets/schritt-trainer.js?v=64b9cbfe"></script>
+<script src="assets/app.js?v=2f7037cb"></script>
+<script src="assets/schritt-trainer.js?v=77e489e5"></script>
 <script src="assets/explorer.js?v=983b11eb"></script>
 <style>
 .stdfuss{display:block;clear:both;margin:32px 0 0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(128,128,128,.35);font:12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;text-align:left;position:relative;z-index:1}
