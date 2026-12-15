@@ -51,27 +51,26 @@ if(document.getElementById('stArea')){
       bin(){
         const k = pick([1,1,2,2,3,4]), a = R(1,10);
         if(k === 1) return {t:'(x + ' + a + ')²', rows:[
-          row('', '=', 'x² + 2 · x · ' + a + ' + ' + a + '²', '1. binomische Formel'),
-          row('', '=', ['x²', S(2*a,'sx','Mittelglied: 2 · x · ' + a + ' = ?x','Das Doppelte: 2 · ' + a + '.'), S(a*a,'s','Letztes Glied: ' + a + '² = ?', a + ' · ' + a + ' – nicht 2 · ' + a + '!')], 'ausrechnen')],
+          row('', '=', ['x²', S(2*a,'sx','(x + ' + a + ')² = ?  Das x² steht schon da. Wie heißt das Mittelglied?','1. binomische Formel: (a + b)² = a² + 2ab + b². Hier: 2 · x · ' + a + '.'),
+                        S(a*a,'s','Und das letzte Glied?', a + '² = ' + a + ' · ' + a + ' – nicht 2 · ' + a + '!')], '1. binomische Formel')],
           fin: poly(1, 2*a, a*a)};
         if(k === 2) return {t:'(x − ' + a + ')²', rows:[
-          row('', '=', 'x² − 2 · x · ' + a + ' + ' + a + '²', '2. binomische Formel'),
-          row('', '=', ['x²', S(-2*a,'sx','Mittelglied: −2 · x · ' + a + ' = ?x (mit Vorzeichen)','Das Doppelte von ' + a + ', mit Minus.'), S(a*a,'s','Letztes Glied: ' + a + '² = ?','Ein Quadrat ist nie negativ: (−' + a + ') · (−' + a + ') = +' + (a*a) + '.')], 'ausrechnen')],
+          row('', '=', ['x²', S(-2*a,'sx','(x − ' + a + ')² = ?  Das x² steht schon da. Wie heißt das Mittelglied (mit Vorzeichen)?','2. binomische Formel: (a − b)² = a² − 2ab + b². Hier: −2 · x · ' + a + '.'),
+                        S(a*a,'s','Und das letzte Glied (mit Vorzeichen)?','Ein Quadrat ist nie negativ: (−' + a + ')² = +' + (a*a) + '.')], '2. binomische Formel')],
           fin: poly(1, -2*a, a*a)};
         if(k === 3) return {t:'(x + ' + a + ')(x − ' + a + ')', rows:[
-          row('', '=', 'x² − ' + a + '²', '3. binomische Formel: kein Mittelglied'),
-          row('', '=', ['x²', S(-a*a,'s','Rechne −' + a + '². Gib die Zahl mit Vorzeichen ein.','Erst ' + a + ' · ' + a + ', dann das Minus davor.')], 'ausrechnen')],
+          row('', '=', ['x²', S(-a*a,'s','(x + ' + a + ')(x − ' + a + ') = ?  Das x² steht schon da. Was kommt dazu (mit Vorzeichen)?','3. binomische Formel: (a + b)(a − b) = a² − b². Es gibt kein Mittelglied.')], '3. binomische Formel')],
           fin: poly(1, 0, -a*a)};
         const c = pick([2,3]), m = pick([1,-1]), A = Math.min(a,6);
         return {t:'(' + c + 'x' + sgn(m*A) + ')²', rows:[
-          row('', '=', '(' + c + 'x)²' + (m > 0 ? ' + ' : ' − ') + '2 · ' + c + 'x · ' + A + ' + ' + A + '²', (m > 0 ? '1.' : '2.') + ' binomische Formel'),
-          row('', '=', [S(c*c,'cx2','Rechne (' + c + 'x)². Welche Zahl steht vor x²?','(' + c + 'x)² = ' + c + 'x · ' + c + 'x. Auch die ' + c + ' wird quadriert!'),
-                        S(m*2*c*A,'sx','Mittelglied: 2 · ' + c + 'x · ' + A + ' = ?x (mit Vorzeichen)','2 · ' + c + ' · ' + A + ' – und das Vorzeichen aus der Klammer.'),
-                        S(A*A,'s','Letztes Glied: ' + A + '² = ?', A + ' · ' + A + '.')], 'ausrechnen')],
+          row('', '=', [S(c*c,'cx2','(' + c + 'x' + sgn(m*A) + ')² = ?  Welche Zahl steht vor x²?','(' + c + 'x)² = ' + c + 'x · ' + c + 'x. Auch die ' + c + ' wird quadriert!'),
+                        S(m*2*c*A,'sx','Wie heißt das Mittelglied (mit Vorzeichen)?','2 · ' + c + 'x · ' + A + ' – und das Vorzeichen aus der Klammer.'),
+                        S(A*A,'s','Und das letzte Glied?', A + ' · ' + A + '.')], (m > 0 ? '1.' : '2.') + ' binomische Formel')],
           fin: poly(c*c, m*2*c*A, A*A)};
       },
       gl(){
         const op = v => (v > 0 ? '− ' : '+ ') + f(Math.abs(v));
+        if(Math.random() < 0.35) return GEN.glk();
         if(Math.random() < 0.5){
           const x = R(-9,9), b = NZ(-15,15); let a; do { a = NZ(-9,9); } while(Math.abs(a) === 1);
           const c = a*x + b;
@@ -90,6 +89,26 @@ if(document.getElementById('stArea')){
           row(lead(g,'x'), '=', S(d-b,'n','Rechne auf beiden Seiten ' + op(b) + '.', f(d) + ' ' + op(b) + ' = ?'), '| : ' + par(g)),
           row('x', '=', S(x,'n','Teile durch ' + par(g) + '.', f(d-b) + ' : ' + par(g) + ' = ?'))],
           fin: 'x = ' + f(x)};
+      },
+      glk(){
+        // Gleichung mit Klammer: a(x + b) = cx + d
+        const op = v => (v > 0 ? '− ' : '+ ') + f(Math.abs(v));
+        let a, c, x, b;
+        do { a = NZ(-6,6); c = pick([0,0,NZ(-5,5)]); x = R(-8,8); b = NZ(-9,9); } while(Math.abs(a) < 2 || a - c === 0 || a - c === 1);
+        const g = a - c, d = a*(x + b) - c*x, A = a === -1 ? '−' : f(a);
+        const L = A + '(x' + sgn(b) + ')', Rt = c ? lin(c, d) : f(d);
+        const rows = [row(L, '=', Rt, 'Klammer auflösen')];
+        if(c){
+          rows.push(row([S(a,'cx','Löse die Klammer auf: ' + par(a) + ' · x = ?x','Die Zahl vor der Klammer wird mit x malgenommen.'),
+                         S(a*b,'s','Und ' + par(a) + ' · ' + par(b) + ' = ? (mit Vorzeichen)', VZ)], '=', Rt, '| ' + (c > 0 ? '− ' : '+ ') + lead(Math.abs(c),'x')));
+          rows.push(row([S(g,'cx','Bringe die x-Glieder nach links: ' + lead(a,'x') + (c > 0 ? ' − ' : ' + ') + lead(Math.abs(c),'x') + ' = ?x','Rechne ' + f(a) + (c > 0 ? ' − ' : ' + ') + f(Math.abs(c)) + '.'), sgn(a*b)], '=', f(d), '| ' + op(a*b)));
+        } else {
+          rows.push(row([S(a,'cx','Löse die Klammer auf: ' + par(a) + ' · x = ?x','Die Zahl vor der Klammer wird mit x malgenommen.'),
+                         S(a*b,'s','Und ' + par(a) + ' · ' + par(b) + ' = ? (mit Vorzeichen)', VZ)], '=', f(d), '| ' + op(a*b)));
+        }
+        rows.push(row(lead(g,'x'), '=', S(d - a*b,'n','Rechne auf beiden Seiten ' + op(a*b) + '.', f(d) + ' ' + op(a*b) + ' = ?'), '| : ' + par(g)));
+        rows.push(row('x', '=', S(x,'n','Teile durch ' + par(g) + '.', f(d - a*b) + ' : ' + par(g) + ' = ?')));
+        return {t: L + ' = ' + Rt, rows, fin: 'x = ' + f(x)};
       },
       sf(){
         const k = pick(['q','q0','aus']);
