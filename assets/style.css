@@ -270,7 +270,7 @@ nav.toc a.sk-nav{background:var(--green-soft);font-weight:700}
 @media (max-width:900px){ #basis .practice.grouped{grid-template-columns:minmax(0,1fr)} }
 #basis .trainer>*{min-width:0}
 .st-area{min-width:0;overflow-x:auto}
-@media (max-width:640px){ .st-area .eqg{font-size:16px} .st-area .eqg{grid-template-columns:repeat(5,max-content)} .st-area .eqn{padding-left:.6em} .st-task{font-size:17px} }
+@media (max-width:640px){ .st-area .eqn{font-size:13px;line-height:1.25;white-space:normal;max-width:7.5em} .st-area .eqg{font-size:16px} .st-area .eqg{grid-template-columns:repeat(5,max-content)} .st-area .eqn{padding-left:.6em} .st-task{font-size:17px} }
 /* BB-CSS-END */
 /* XP-CSS-START */
 .xp-wrap{margin-top:18px;background:var(--green-soft);border:2px solid var(--green);border-radius:var(--r);padding:14px}

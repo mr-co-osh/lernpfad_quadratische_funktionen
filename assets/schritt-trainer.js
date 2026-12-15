@@ -25,27 +25,24 @@ if(document.getElementById('stArea')){
         if(Math.random() < 0.3){
           const k = NZ(-4,4), K = lead(k,'x');
           return {t: K + '(x' + sgn(b) + ')', rows:[
-            row('', '=', K + ' · x + ' + (k < 0 ? '(' + K + ')' : K) + ' · ' + par(b), 'jeden Teil malnehmen'),
-            row('', '=', [S(k,'cx2','Rechne ' + K + ' · x. Welche Zahl steht vor x²?','x · x = x². Die Zahl vor dem x bleibt stehen.'),
-                          S(k*b,'sx','Rechne ' + K + ' · ' + par(b) + '. Welche Zahl steht vor x (mit Vorzeichen)?', VZ)], 'ausrechnen')],
+            row('', '=', [S(k,'cx2','Rechne ' + K + ' · x. Welche Zahl steht vor x²?','Jeder Teil in der Klammer wird mit ' + K + ' malgenommen. x · x = x², die Zahl bleibt stehen.'),
+                          S(k*b,'sx','Rechne ' + K + ' · ' + par(b) + '. Welche Zahl steht vor x (mit Vorzeichen)?', VZ)], 'jeden Teil malnehmen')],
             fin: poly(k, k*b, 0)};
         }
         let a; do { a = NZ(-8,8); } while(a === 1);
         const c = pick([1,1,2,3]), A = a === -1 ? '−' : f(a);
         return {t: A + '(' + lin(c,b) + ')', rows:[
-          row('', '=', par(a) + ' · ' + lead(c,'x') + ' + ' + par(a) + ' · ' + par(b), 'jeden Teil malnehmen'),
-          row('', '=', [S(a*c,'cx','Rechne ' + par(a) + ' · ' + lead(c,'x') + '. Welche Zahl steht vor x?', VZ),
-                        S(a*b,'s','Rechne ' + par(a) + ' · ' + par(b) + '. Gib die Zahl mit Vorzeichen ein.', VZ)], 'ausrechnen')],
+          row('', '=', [S(a*c,'cx','Welche Zahl steht vor x?','Jeder Teil in der Klammer wird mit ' + par(a) + ' malgenommen: ' + par(a) + ' · ' + lead(c,'x') + '. ' + VZ),
+                        S(a*b,'s','Und die Zahl ohne x (mit Vorzeichen)?','Rechne ' + par(a) + ' · ' + par(b) + '. ' + VZ)], 'jeden Teil malnehmen')],
           fin: lin(a*c, a*b)};
       },
       kk(){
         let a, b; do { a = NZ(-9,9); b = NZ(-9,9); } while(a + b === 0);
         return {t:'(x' + sgn(a) + ')(x' + sgn(b) + ')', rows:[
-          row('', '=', 'x · x + x · ' + par(b) + ' + ' + par(a) + ' · x + ' + par(a) + ' · ' + par(b), 'jeder mit jedem'),
-          row('', '=', ['x²', S(b,'sx','Rechne x · ' + par(b) + '. Welche Zahl steht vor x?','Die Zahl bleibt, x kommt dazu.'),
-                        S(a,'sx','Rechne ' + par(a) + ' · x. Welche Zahl steht vor x?','Die Zahl bleibt, x kommt dazu.'),
-                        S(a*b,'s','Rechne ' + par(a) + ' · ' + par(b) + '.', VZ)], 'ausrechnen'),
-          row('', '=', ['x²', S(a+b,'sx','Fasse die x-Glieder zusammen: ' + lead(b,'x') + sgn(a,'x') + ' = ?x', 'Rechne ' + f(b) + sgn(a) + '.'), sgn(a*b)], 'zusammenfassen')],
+          row('', '=', ['x²', S(b,'sx','Jeder mit jedem: x · x = x² steht schon da. Rechne x · ' + par(b) + ' = ?x','Das x aus der ersten Klammer mal die ' + par(b) + ' aus der zweiten.'),
+                        S(a,'sx','Jetzt ' + par(a) + ' · x = ?x','Die Zahl aus der ersten Klammer mal das x aus der zweiten.'),
+                        S(a*b,'s','Und ' + par(a) + ' · ' + par(b) + ' = ? (mit Vorzeichen)', VZ)], 'jeder mit jedem'),
+          row('', '=', ['x²', S(a+b,'sx','Fasse die x-Glieder zusammen: ?x','Rechne ' + f(b) + sgn(a) + '.'), sgn(a*b)], 'zusammenfassen')],
           fin: poly(1, a+b, a*b)};
       },
       bin(){
