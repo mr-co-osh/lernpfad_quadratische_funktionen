@@ -495,3 +495,16 @@ footer:not(.stdfuss){padding-block:14px 10px}
   .qf-ui button{min-height:44px;min-width:44px}
 }
 .ppanel{gap:18px}
+
+/* ===== Vorschau 3: klarere Rahmen ===== */
+:root{--frame:#AEB9D0}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--frame:#465476} }
+:root[data-theme="dark"]{--frame:#465476}
+.ppanel .block,.ppanel .lvlcol,.ppanel .xp-wrap,.ppanel .sk-hint,.ww,.blist a,.tile,.howto-box,.ptabs button,.lvltabs button,.task,.block,.lvlcol{border:2px solid var(--frame)}
+.ppanel .xp-wrap{border-left:7px solid var(--green)}
+.ppanel .sk-hint{border-left:7px solid var(--blue)}
+.ppanel .block.warn{border-left:7px solid var(--red)}
+.ppanel .block,.ppanel .lvlcol,.ppanel .xp-wrap,.ppanel .sk-hint,.ww,.blist a,.tile{box-shadow:0 2px 0 rgba(20,40,90,.06)}
+.ptabs button[aria-selected="true"]{border-color:var(--blue)}
+.lvlcol>.task{border:0;border-top:1px dashed var(--frame)}
+.unit-head{border-bottom:2px solid var(--fg)}
