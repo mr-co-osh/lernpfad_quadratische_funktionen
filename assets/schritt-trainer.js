@@ -47,24 +47,31 @@ if(document.getElementById('stArea')){
           fin: poly(1, a+b, a*b)};
       },
       bin(){
-        const k = pick([1,1,2,2,3,4]), a = R(1,10);
-        if(k === 1) return {t:'(x + ' + a + ')²', rows:[
-          row('', '=', ['x²', S(2*a,'sx','(x + ' + a + ')² = ?  Das x² steht schon da. Wie heißt das Mittelglied?','1. binomische Formel: (a + b)² = a² + 2ab + b². Hier: 2 · x · ' + a + '.'),
-                        S(a*a,'s','Und das letzte Glied?', a + '² = ' + a + ' · ' + a + ' – nicht 2 · ' + a + '!')], '1. binomische Formel')],
-          fin: poly(1, 2*a, a*a)};
-        if(k === 2) return {t:'(x − ' + a + ')²', rows:[
-          row('', '=', ['x²', S(-2*a,'sx','(x − ' + a + ')² = ?  Das x² steht schon da. Wie heißt das Mittelglied (mit Vorzeichen)?','2. binomische Formel: (a − b)² = a² − 2ab + b². Hier: −2 · x · ' + a + '.'),
-                        S(a*a,'s','Und das letzte Glied (mit Vorzeichen)?','Ein Quadrat ist nie negativ: (−' + a + ')² = +' + (a*a) + '.')], '2. binomische Formel')],
-          fin: poly(1, -2*a, a*a)};
-        if(k === 3) return {t:'(x + ' + a + ')(x − ' + a + ')', rows:[
-          row('', '=', ['x²', S(-a*a,'s','(x + ' + a + ')(x − ' + a + ') = ?  Das x² steht schon da. Was kommt dazu (mit Vorzeichen)?','3. binomische Formel: (a + b)(a − b) = a² − b². Es gibt kein Mittelglied.')], '3. binomische Formel')],
-          fin: poly(1, 0, -a*a)};
-        const c = pick([2,3]), m = pick([1,-1]), A = Math.min(a,6);
-        return {t:'(' + c + 'x' + sgn(m*A) + ')²', rows:[
-          row('', '=', [S(c*c,'cx2','(' + c + 'x' + sgn(m*A) + ')² = ?  Welche Zahl steht vor x²?','(' + c + 'x)² = ' + c + 'x · ' + c + 'x. Auch die ' + c + ' wird quadriert!'),
-                        S(m*2*c*A,'sx','Wie heißt das Mittelglied (mit Vorzeichen)?','2 · ' + c + 'x · ' + A + ' – und das Vorzeichen aus der Klammer.'),
-                        S(A*A,'s','Und das letzte Glied?', A + ' · ' + A + '.')], (m > 0 ? '1.' : '2.') + ' binomische Formel')],
-          fin: poly(c*c, m*2*c*A, A*A)};
+        // Aufbau wie bei der Scheitelpunktform: a(x ± d)² + e  →  Normalform
+        const d = R(1,9), m = pick([1,-1]), D = m*d;            // Klammer (x + D)
+        const k = pick(['p','p','pe','pe','a','ae']);
+        const a = (k === 'a' || k === 'ae') ? pick([2,3,-1,-2]) : 1;
+        let e = (k === 'pe' || k === 'ae') ? NZ(-9,9) : 0;
+        if(e && d*d*a + e === 0) e = e > 0 ? e + 1 : e - 1;
+        const A = a === 1 ? '' : a === -1 ? '−' : f(a);
+        const kl = '(x' + sgn(D) + ')²', task = A + kl + (e ? sgn(e) : '');
+        const nr = D > 0 ? '1. binomische Formel' : '2. binomische Formel';
+        const hm = (D > 0 ? '1. binomische Formel: (a + b)² = a² + 2ab + b². Hier: 2 · x · ' : '2. binomische Formel: (a − b)² = a² − 2ab + b². Hier: −2 · x · ') + d + '.';
+        const hl = d + '² = ' + d + ' · ' + d + ' = ' + (d*d) + '. Ein Quadrat ist nie negativ.';
+        const rows = [];
+        if(a === 1){
+          rows.push(row('', '=', ['x²', S(2*D,'sx','Rechne ' + kl + ' aus. Das x² steht schon da. Wie heißt das Mittelglied (mit Vorzeichen)?', hm),
+                                  S(d*d,'s','Und das letzte Glied der Klammer (mit Vorzeichen)?', hl), e ? sgn(e) : ''], '① ' + nr));
+          if(e) rows.push(row('', '=', ['x²', sgn(2*D,'x'), S(d*d + e,'s','Fasse zusammen: ' + sgn(d*d).trim() + ' ' + sgn(e).trim() + ' = ?', 'Rechne ' + (d*d) + sgn(e) + '.')], '③ zusammenfassen'));
+        } else {
+          rows.push(row('', '=', [A + '(x²', S(2*D,'sx','Rechne zuerst die Klammer ' + kl + ' aus. Mittelglied (mit Vorzeichen)?', hm),
+                                  S(d*d,'s','Letztes Glied der Klammer (mit Vorzeichen)?', hl), ')' + (e ? sgn(e) : '')], '① ' + nr));
+          rows.push(row('', '=', [S(a,'cx2','Nimm jedes Glied mit ' + par(a) + ' mal. Welche Zahl steht vor x²?','Das x² hat die Zahl 1 davor: ' + par(a) + ' · 1.'),
+                                  S(2*D*a,'sx','Und vor x (mit Vorzeichen)?', par(a) + ' · ' + par(2*D) + '. ' + VZ),
+                                  S(d*d*a,'s','Und die Zahl (mit Vorzeichen)?', par(a) + ' · ' + (d*d) + '. ' + VZ), e ? sgn(e) : ''], '② mit ' + par(a) + ' malnehmen'));
+          if(e) rows.push(row('', '=', [lead(a,'x²'), sgn(2*D*a,'x'), S(d*d*a + e,'s','Fasse zusammen: ' + sgn(d*d*a).trim() + ' ' + sgn(e).trim() + ' = ?', 'Rechne ' + f(d*d*a) + sgn(e) + '.')], '③ zusammenfassen'));
+        }
+        return {t: task, rows, fin: poly(a, 2*D*a, d*d*a + e)};
       },
       gl(){
         const op = v => (v > 0 ? '− ' : '+ ') + f(Math.abs(v));
