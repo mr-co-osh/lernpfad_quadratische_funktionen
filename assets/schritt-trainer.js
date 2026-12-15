@@ -153,7 +153,7 @@ if(document.getElementById('stArea')){
       if(!p.slot) return p;
       const i = slots.indexOf(p);
       if(i < idx) return '<span class="st-done">' + SH[p.f](p.a) + '</span>';
-      if(i === idx) return PRE[p.f] + '<input class="st-in" id="stIn" inputmode="decimal" autocomplete="off" aria-label="Antwort">' + POST[p.f];
+      if(i === idx) return PRE[p.f] + '<input class="st-in" id="stIn" inputmode="decimal" autocomplete="off" placeholder=" " aria-label="Antwort">' + POST[p.f];
       return PRE[p.f] + '<span class="st-slot">?</span>' + POST[p.f];
     }
     function render(){

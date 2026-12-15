@@ -60,5 +60,10 @@
     }
     paint();
   }
+  // Eingabefelder der Trainer wachsen mit der Eingabe
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('st-in') && !t.classList.contains('gt-free')) t.style.width = Math.max(3.6, t.value.length + 1.6) + 'ch';
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
