@@ -203,7 +203,7 @@ if(document.getElementById('stArea')){
       inp.select();
     });
     document.getElementById('stHint').addEventListener('click', () => { const s = slots[idx]; if(!s) return; helped = true; fb.hidden = false; fb.className = 'fb'; fb.innerHTML = '<b>Tipp:</b> ' + s.h; });
-    show.addEventListener('click', () => { helped = true; const s = slots[idx]; next(); fb.className = 'fb'; fb.innerHTML = 'Lösung: <b>' + SH[s.f](s.a).trim() + '</b>. Weiter geht es mit dem nächsten Schritt.'; });
+    show.addEventListener('click', () => { helped = true; const s = slots[idx]; next(); fb.className = 'fb'; fb.innerHTML = 'Lösung: <b>' + SH[s.f](s.a).trim() + '</b>. ' + (idx >= slots.length ? 'Fertig! Rechne die Aufgabe jetzt noch einmal allein im Heft.' : 'Weiter geht es mit dem nächsten Schritt.'); });
     area.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'stIn'){ e.preventDefault(); if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', {cancelable:true})); } });
     document.getElementById('stNew').addEventListener('click', fresh);
     // Minus-Taste: Auf Tablet- und Handy-Tastaturen für Zahlen fehlt oft das Minus.
