@@ -202,12 +202,6 @@
       showStep(k + 1);
     });
   });
-  document.querySelectorAll(".pk-pm").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var i = $(b.dataset.for), v = i.value.trim().replace(/^[−–]/, "-");
-      i.value = v.charAt(0) === "-" ? v.slice(1) : "−" + v; i.focus();
-    });
-  });
   $("sNew").addEventListener("click", function () { newStud(); window.scrollTo({ top: $("kopf").offsetTop, behavior: "smooth" }); });
   $("bNext").addEventListener("click", bNext);
   $("bNew").addEventListener("click", function () { newBeam(); });
