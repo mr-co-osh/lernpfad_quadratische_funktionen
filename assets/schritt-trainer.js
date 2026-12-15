@@ -14,6 +14,7 @@ if(document.getElementById('stArea')){
     const r2 = v => Math.round(v*100)/100;
     const FR = (a,b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
     const SH = {cx:v=>lead(v,'x'), cx2:v=>lead(v,'x²'), sx:v=>sgn(v,'x'), s:v=>sgn(v), n:v=>f(v)};
+    const SIGNED = {sx:true, s:true};
     const PRE = {cx:'', cx2:'', sx:' ', s:' ', n:''}, POST = {cx:'x', cx2:'x²', sx:'x', s:'', n:''};
     const S = (a,fm,q,hh,tol) => ({slot:true, a, f:fm, q, h:hh, tol:tol || 1e-6});
     const row = (l,o,r,n) => ({l:[].concat(l), o:o || '=', r:[].concat(r), n:n || ''});
@@ -169,7 +170,7 @@ if(document.getElementById('stArea')){
       if(!p.slot) return p;
       const i = slots.indexOf(p);
       if(i < idx) return '<span class="st-done">' + SH[p.f](p.a) + '</span>';
-      if(i === idx) return PRE[p.f] + '<input class="st-in" id="stIn" inputmode="decimal" autocomplete="off" placeholder=" " aria-label="Antwort">' + POST[p.f];
+      if(i === idx) return PRE[p.f] + '<input class="st-in' + (SIGNED[p.f] ? ' st-sign' : '') + '" id="stIn" inputmode="decimal" autocomplete="off" placeholder="' + (SIGNED[p.f] ? '±' : ' ') + '" aria-label="' + (SIGNED[p.f] ? 'Antwort mit Vorzeichen' : 'Antwort') + '">' + POST[p.f];
       return PRE[p.f] + '<span class="st-slot">?</span>' + POST[p.f];
     }
     function render(){
@@ -183,7 +184,7 @@ if(document.getElementById('stArea')){
       h += '</div>';
       if(!cur) h += '<p class="st-fin">Ergebnis: ' + task.fin + '</p>';
       area.innerHTML = h;
-      form.querySelectorAll('button[type="submit"], #stHint, #stNeg').forEach(b => b.hidden = !cur);
+      form.querySelectorAll('button[type="submit"], #stHint, #stNeg, #stPlus').forEach(b => b.hidden = !cur);
       show.hidden = !cur || tries < 2;
       q.innerHTML = cur ? '<b>Schritt ' + (idx + 1) + ' von ' + slots.length + ':</b> ' + cur.q : '';
       const inp = document.getElementById('stIn'); if(inp) inp.focus({preventScroll:true});
@@ -212,6 +213,7 @@ if(document.getElementById('stArea')){
       const v = parseFloat(raw);
       if(raw === '' || isNaN(v)){ fb.hidden = false; fb.className = 'fb'; fb.textContent = 'Bitte eine Zahl eingeben.'; return; }
       const s = slots[idx];
+      if(SIGNED[s.f] && !/^[+-]/.test(raw)){ fb.hidden = false; fb.className = 'fb'; fb.innerHTML = '<b>Vorzeichen fehlt:</b> Schreib + oder − vor die Zahl (Tasten „+“ und „−“).'; inp.focus(); return; }
       if(Math.abs(v - s.a) <= s.tol) return next();
       tries++;
       fb.hidden = false; fb.className = 'fb'; fb.innerHTML = '✗ Noch nicht. <b>Tipp:</b> ' + s.h;
@@ -222,18 +224,20 @@ if(document.getElementById('stArea')){
     show.addEventListener('click', () => { helped = true; const s = slots[idx]; next(); fb.className = 'fb'; fb.innerHTML = 'Lösung: <b>' + SH[s.f](s.a).trim() + '</b>. ' + (idx >= slots.length ? 'Fertig! Rechne die Aufgabe jetzt noch einmal allein im Heft.' : 'Weiter geht es mit dem nächsten Schritt.'); });
     area.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'stIn'){ e.preventDefault(); if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', {cancelable:true})); } });
     document.getElementById('stNew').addEventListener('click', fresh);
-    // Minus-Taste: Auf Tablet- und Handy-Tastaturen für Zahlen fehlt oft das Minus.
-    const neg = document.getElementById('stNeg');
-    if(neg){
-      neg.addEventListener('pointerdown', e => e.preventDefault());
-      neg.addEventListener('click', () => {
-        const inp = document.getElementById('stIn'); if(!inp) return;
-        const v = inp.value.trim();
-        inp.value = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, '') : '-' + v;
-        inp.focus({preventScroll:true});
-        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch(e) {}
-      });
+    // Vorzeichen-Tasten: Auf Tablet- und Handy-Tastaturen fehlen oft + und −.
+    function setSign(sg){
+      const inp = document.getElementById('stIn'); if(!inp) return;
+      const v = inp.value.trim().replace(/^[+\-−–]\s*/, '');
+      inp.value = sg + v;
+      inp.dispatchEvent(new Event('input', {bubbles:true}));
+      inp.focus({preventScroll:true});
+      try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch(e) {}
     }
+    [['stPlus','+'],['stNeg','-']].forEach(([id, sg]) => {
+      const bt = document.getElementById(id); if(!bt) return;
+      bt.addEventListener('pointerdown', e => e.preventDefault());
+      bt.addEventListener('click', () => setSign(sg));
+    });
     function setType(t){
       type = t;
       document.querySelectorAll('#stTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === t ? 'true' : 'false'));

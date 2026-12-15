@@ -545,7 +545,8 @@
       if(!p.slot) return p;
       const i = slots.indexOf(p);
       if(full || i < idx) return '<span class="st-done">' + SH[p.f](p.a) + '</span>';
-      if(i === idx) return PRE[p.f] + '<input class="st-in" id="gtIn" inputmode="decimal" autocomplete="off" placeholder=" " aria-label="Antwort">' + POST[p.f];
+      const sg = p.f === 's' || p.f === 'sx';
+      if(i === idx) return PRE[p.f] + '<input class="st-in" id="gtIn" inputmode="decimal" autocomplete="off" placeholder="' + (sg ? '±' : ' ') + '" aria-label="' + (sg ? 'Antwort mit Vorzeichen' : 'Antwort') + '">' + POST[p.f];
       return PRE[p.f] + '<span class="st-slot">?</span>' + POST[p.f];
     }
     function rowsHtml(full){
@@ -570,6 +571,7 @@
       const cur = idx < slots.length ? slots[idx] : null;
       area.innerHTML = rowsHtml(false);
       checkBtn.hidden = hintBtn.hidden = !cur;
+      ['gtPlus','gtNeg'].forEach(id => { const bt = document.getElementById(id); if(bt) bt.hidden = !cur || mode === 'free'; });
       show.hidden = !cur || tries < 2;
       q.innerHTML = cur ? '<b>Schritt ' + (idx + 1) + ' von ' + slots.length + ':</b> ' + cur.q : '';
       const inp = document.getElementById('gtIn'); if(inp) inp.focus({preventScroll:true});
@@ -628,12 +630,24 @@
       const raw = inp.value.trim(), v = num(raw);
       if(raw === '' || isNaN(v)){ fb.hidden = false; fb.className = 'fb'; fb.textContent = 'Bitte eine Zahl eingeben.'; return; }
       const s = slots[idx];
+      if((s.f === 's' || s.f === 'sx') && !/^[+\-−–]/.test(raw)){ fb.hidden = false; fb.className = 'fb'; fb.innerHTML = '<b>Vorzeichen fehlt:</b> Schreib + oder − vor die Zahl (Tasten „+“ und „−“).'; inp.focus(); return; }
       if(Math.abs(v - s.a) <= s.tol) return next();
       tries++;
       fb.hidden = false; fb.className = 'fb'; fb.innerHTML = '✗ Noch nicht. <b>Tipp:</b> ' + s.h;
       show.hidden = tries < 2; inp.select();
     });
     area.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'gtIn'){ e.preventDefault(); if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', {cancelable:true})); } });
+    [['gtPlus','+'],['gtNeg','-']].forEach(([id, sg]) => {
+      const bt = document.getElementById(id); if(!bt) return;
+      bt.addEventListener('pointerdown', e => e.preventDefault());
+      bt.addEventListener('click', () => {
+        const inp = document.getElementById('gtIn'); if(!inp) return;
+        inp.value = sg + inp.value.trim().replace(/^[+\-−–]\s*/, '');
+        inp.dispatchEvent(new Event('input', {bubbles:true}));
+        inp.focus({preventScroll:true});
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch(e) {}
+      });
+    });
     hintBtn.addEventListener('click', () => {
       helped = true; fb.hidden = false; fb.className = 'fb';
       if(mode === 'free'){ const r0 = task.rows[0]; fb.innerHTML = '<b>Tipp:</b> Beginne mit: ' + r0.n + (type === 'quad' && task.sol.length === 2 && task.sol[0] !== 0 ? '. Denk an die zweite Lösung!' : '.'); return; }

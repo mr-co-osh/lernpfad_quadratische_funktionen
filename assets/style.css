@@ -380,3 +380,6 @@ main>*,.grid2>*,.practice>*,.lvlcol,.task,.steps>li,.block{min-width:0}
 @media (max-width:600px){ .qf-ui .qf-l{display:none} .qf-ui button{padding:0 10px} }
 @media print{ .qf-ui{display:none} }
 footer, .stdfuss{padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px))}
+
+.st-form .btn.sign{min-width:52px;font-size:22px;font-weight:700;padding-inline:0;justify-content:center}
+.st-in::placeholder{color:var(--blue);opacity:.55}
