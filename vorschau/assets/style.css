@@ -462,3 +462,36 @@ main>*,.grid2>*,.practice>*,.lvlcol,.task,.steps>li,.block{min-width:0}
 @media (max-width:1199px){ .practice.has-lvl .lvlcol>.lvl{display:none} }
 footer:not(.stdfuss){padding-block:14px 10px}
 .ppanel .pk-tip.note{order:99}
+
+/* ===== Vorschau 2: größer und klarer ===== */
+.hero.mini{background-image:none;background:var(--paper)}
+.hero.mini .wrap{padding-block:12px}
+.mini-home .eyebrow{font-size:12px}
+.mini-home b{font-size:clamp(18px,3vw,22px)}
+.mini-btn{font-size:16px}
+@media (min-width:600px){
+  body{font-size:19px;line-height:1.6}
+  .unit-head h2{font-size:clamp(28px,4vw,38px)}
+  .unit-head .tag{font-size:15px;padding:3px 11px}
+  .goal{font-size:19px;margin-bottom:16px}
+  .ww{font-size:17px;padding:14px 18px;gap:8px}
+  .ww-k{font-size:13px;min-width:96px}
+  .ptabs button{font-size:19px;padding:14px}
+  .ptabs button span{width:26px;height:26px;font-size:14px}
+  .ppanel .block,.ppanel .lvlcol,.ppanel .xp-wrap,.ppanel .sk-hint{padding:20px 24px}
+  .block h3{font-size:17px}
+  .lvltabs button{font-size:16px;padding:13px 6px}
+  .stepnav .btn{font-size:17px;padding:12px 20px}
+  .stepnav .sn{font-size:16px}
+  .blist .bt b{font-size:20px}
+  .blist .bt small{font-size:16px}
+  .blist a{padding:14px 18px;min-height:72px}
+  .blist .bn{flex-basis:50px;height:50px;font-size:17px}
+  .tile{padding:16px 18px;min-height:110px}
+  .tile b{font-size:18px}
+  .tile small{font-size:15px}
+  .tile .ti{font-size:24px}
+  .hsec h2{font-size:16px}
+  .qf-ui button{min-height:44px;min-width:44px}
+}
+.ppanel{gap:18px}
