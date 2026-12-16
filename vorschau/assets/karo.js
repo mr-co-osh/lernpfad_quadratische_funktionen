@@ -179,15 +179,14 @@
       '<button type="button" data-k="all">Gemischt</button><button type="button" data-k="e">x auf einer Seite</button><button type="button" data-k="b">x auf beiden Seiten</button><button type="button" data-k="k">mit Klammer</button><button type="button" data-k="d">Dezimalzahlen</button></div>' +
       '<p class="k-task">Löse die Gleichung.</p>' +
       '<div class="k-paper"><div class="k-grid" aria-live="polite"></div></div>' +
-      '<div class="k-ctl"></div>' +
       '<p class="k-fb" role="status"></p>' +
-      '<div class="k-act"><button type="button" class="btn k-tip">💡 Tipp</button><button type="button" class="btn primary k-chk">Prüfen</button><button type="button" class="btn k-new">Neue Aufgabe ↻</button></div>' +
+      '<div class="k-ctl"></div>' +
+      '<div class="k-act"><button type="button" class="btn k-tip">💡 Tipp</button><button type="button" class="btn k-new">Neue Aufgabe ↻</button></div>' +
       '<p class="k-score"></p>';
     this.grid = root.querySelector('.k-grid'); this.ctl = root.querySelector('.k-ctl'); this.fb = root.querySelector('.k-fb');
     root.querySelectorAll('.k-lv button').forEach(function (b) { b.addEventListener('click', function () { self.level = +b.dataset.l; self.save(); self.newTask(); }); });
     root.querySelectorAll('.k-kind button').forEach(function (b) { b.addEventListener('click', function () { self.kind = b.dataset.k; self.save(); self.newTask(); }); });
     root.querySelector('.k-new').addEventListener('click', function () { self.newTask(); });
-    root.querySelector('.k-chk').addEventListener('click', function () { self.check(); });
     root.querySelector('.k-tip').addEventListener('click', function () { self.tip(); });
     document.addEventListener('keydown', function (e) { if (!root.offsetParent || e.ctrlKey || e.metaKey || e.altKey) return; if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (self.key(e.key)) e.preventDefault(); });
     window.addEventListener('resize', function () { self.draw(); });
@@ -215,7 +214,7 @@
       if (mid) this.exp = { hint: 'ausmult.', L: mid, R: c.R, mid: true };
       this.mkGaps();
     }
-    if (this.level === 3) { this.inp = { op: '', L: '', R: '' }; this.zone = 'op'; }
+    if (this.level === 3) { this.inp = { hint: '', t: '', v: '', L: '', R: '' }; this.ph = 'op'; this.bad = null; }
     this.draw(); this.drawCtl();
   };
   Trainer.prototype.finish = function () {
@@ -276,71 +275,102 @@
   };
 
   /* Eingabe */
+  var HINTS = /^(ausmult\.|zus\.fass\.)$/;
+  Trainer.prototype.opText = function () { var I = this.inp; return I.hint || (I.t ? I.t + I.v : ''); };
   Trainer.prototype.key = function (k) {
     if (this.done || this.level === 1) return false;
     var map = { '-': M, '–': M, '−': M, '*': '·', '·': '·', '/': ':', ':': ':', '.': ',', 'X': 'x' };
     if (map[k]) k = map[k];
-    if (k === 'Enter') { this.check(); return true; }
+    if (k === 'Enter' || k === 'weiter') { this.weiter(); return true; }
+    if (k === 'Escape' || k === 'zurueck') { this.zurueck(); return true; }
     if (this.level === 2) {
       var g = this.gaps[this.gi]; if (!g) return false;
-      if (k === 'Backspace') { g.val = ''; if (!g.val && this.gi > 0 && !this.gaps[this.gi].val) { } this.draw(); return true; }
+      if (k === 'Backspace') { if (!g.val && this.gi > 0) this.gi--; this.gaps[this.gi].val = ''; this.draw(); return true; }
       if (k === 'ArrowRight' || k === 'Tab') { this.gi = (this.gi + 1) % this.gaps.length; this.draw(); return true; }
       if (k === 'ArrowLeft') { this.gi = (this.gi + this.gaps.length - 1) % this.gaps.length; this.draw(); return true; }
       if (!/^[0-9x+−·:]$/.test(k)) return false;
-      g.val = k; if (this.gi < this.gaps.length - 1) this.gi++;
+      g.val = k; g.bad = false; if (this.gi < this.gaps.length - 1) this.gi++;
       this.msg('', ''); this.draw(); return true;
     }
-    var order = ['op', 'L', 'R'];
-    if (k === 'Tab' || k === 'ArrowRight' || k === 'next') { this.zone = order[(order.indexOf(this.zone) + 1) % 3]; this.draw(); return true; }
-    if (k === 'ArrowLeft') { this.zone = order[(order.indexOf(this.zone) + 2) % 3]; this.draw(); return true; }
-    if (k === '=') { this.zone = 'R'; this.draw(); return true; }
-    if (k === '|') { this.zone = 'op'; this.draw(); return true; }
-    if (k === 'Backspace') { var v = this.inp[this.zone]; this.inp[this.zone] = /^(ausmult\.|zus\.fass\.)$/.test(v) ? '' : v.slice(0, -1); this.draw(); return true; }
-    if (k === 'ausmult.' || k === 'zus.fass.') { this.inp.op = k; this.zone = 'L'; this.draw(); return true; }
+    var I = this.inp; this.bad = null;
+    if (this.ph === 'op') {
+      if (k === 'Backspace') { if (I.hint) I.hint = ''; else if (I.v) I.v = I.v.slice(0, -1); else I.t = ''; this.redraw(); return true; }
+      if (HINTS.test(k)) { I.hint = k; I.t = I.v = ''; this.redraw(); this.weiter(); return true; }
+      if (/^[+−·:]$/.test(k) && (!I.t || !I.v)) { I.hint = ''; I.t = k; this.msg('', ''); this.redraw(); return true; }
+      if (!/^[0-9x(),+−]$/.test(k)) return false;
+      if (!I.t) { this.msg('no', 'Wähle zuerst die Rechenart: <b>+</b>, <b>−</b>, <b>·</b> oder <b>:</b>'); return true; }
+      I.v += k; this.msg('', ''); this.draw(); return true;
+    }
+    if (k === 'Backspace') { I[this.ph] = I[this.ph].slice(0, -1); this.draw(); return true; }
+    if (k === '=' && this.ph === 'L') { this.weiter(); return true; }
     if (!/^[0-9x+−·:(),]$/.test(k)) return false;
-    if (/^(ausmult\.|zus\.fass\.)$/.test(this.inp[this.zone])) this.inp[this.zone] = '';
-    this.inp[this.zone] += k; this.msg('', ''); this.draw(); return true;
+    I[this.ph] += k; this.msg('', ''); this.draw(); return true;
   };
-
-  /* Prüfen */
-  Trainer.prototype.check = function () {
+  Trainer.prototype.redraw = function () { this.draw(); this.drawCtl(); };
+  Trainer.prototype.zurueck = function () {
+    if (this.level === 2) { if (this.gi > 0) { this.gi--; this.draw(); } return; }
+    if (this.level !== 3) return;
+    this.bad = null; this.msg('', '');
+    if (this.ph === 'R') this.ph = 'L'; else if (this.ph === 'L') this.ph = 'op';
+    this.redraw();
+  };
+  /* eine Seite beurteilen */
+  function diag(u, prev, want, op) {
+    if (op && eq(u, prev)) return ' Du musst auch hier <b>' + opStr(op) + '</b> rechnen.';
+    if (op && eq(u, apply(prev, flip(op)))) return ' Achte auf das Vorzeichen: gerechnet wird <b>' + opStr(op) + '</b>.';
+    if (eq(u, lin(-want.a, -want.b))) return ' Prüfe das <b>Vorzeichen</b>.';
+    if (u.a === want.a && Math.abs(u.b - want.b) <= 3) return ' Die Zahl stimmt noch nicht. Rechne sie noch einmal nach.';
+    if (u.b === want.b && u.a !== want.a) return ' Das Glied mit x stimmt noch nicht.';
+    return '';
+  }
+  Trainer.prototype.weiter = function () {
     if (this.done) { this.newTask(); return; }
-    var c = this.cur(), e = this.exp, self = this;
+    var c = this.cur(), e = this.exp;
     if (this.level === 1) { this.msg('', 'Tippe auf die passende nächste Zeile.'); return; }
     if (this.level === 2) {
-      if (this.gaps.some(function (g) { return !g.val; })) { this.msg('no', 'Fülle zuerst alle blauen Kästchen aus.'); return; }
+      if (this.gaps.some(function (g) { return !g.val; })) {
+        var free = this.gaps.findIndex(function (g) { return !g.val; });
+        if (this.gaps[this.gi].val && this.gi !== free) { this.gi = free; this.draw(); return; }
+        this.msg('no', 'Fülle zuerst alle blauen Kästchen aus.'); return;
+      }
       var bad = this.gaps.filter(function (g) { return g.val !== g.want; });
       this.gaps.forEach(function (g) { g.bad = g.val !== g.want; });
       if (bad.length) { this.msg('no', bad.length === 1 ? 'Ein Kästchen stimmt noch nicht (rot).' : bad.length + ' Kästchen stimmen noch nicht (rot).'); this.gi = this.gaps.indexOf(bad[0]); this.draw(); return; }
       return this.accept(e.hint || e.opS, e.L, e.R);
     }
-    var I = this.inp, pl = parse(c.L), pr = parse(c.R);
-    if (!I.L || !I.R) { this.msg('no', 'Schreibe die neue Zeile: links vom „=“ und rechts vom „=“.'); return; }
-    var uL = tryParse(I.L), uR = tryParse(I.R);
-    if (!uL || !uR) { this.msg('no', 'Die neue Zeile kann ich nicht lesen. Prüfe Zeichen und Klammern.'); return; }
-    var hint = !I.op || /^(ausmult\.|zus\.fass\.)$/.test(I.op);
-    if (hint) {
-      if (eq(uL, pl) && eq(uR, pr)) {
-        if (norm(I.L) === norm(c.L) && norm(I.R) === norm(c.R)) { this.msg('no', 'Die Zeile ist noch genauso wie vorher. Schreibe zuerst rechts vom Strich, was du rechnest.'); return; }
-        return this.accept(I.op || (/\(/.test(c.L + c.R) ? 'ausmult.' : 'zus.fass.'), I.L, I.R);
+    var I = this.inp, pl = parse(c.L), pr = parse(c.R), op = null;
+    if (!I.hint && I.t) { try { op = parseOp(I.t + I.v); } catch (x) { op = null; } }
+    if (this.ph === 'op') {
+      if (I.hint === 'ausmult.' && !/(^|[^·:])\(/.test(c.L + c.R)) { this.msg('no', 'Hier gibt es keine Klammer zum Ausmultiplizieren.'); return; }
+      if (I.hint === 'zus.fass.' && simple(c.L) && simple(c.R)) { this.msg('no', 'Hier gibt es nichts zusammenzufassen. Wähle eine Rechenart.'); return; }
+      if (!I.hint) {
+        if (!I.t) { this.msg('no', 'Wähle zuerst, was du rechnest: <b>+ − · :</b>, <b>ausmultiplizieren</b> oder <b>zusammenfassen</b>.'); return; }
+        if (!I.v) { this.msg('no', 'Schreibe hinter ' + I.t + ' die Zahl oder den Term, z. B. ' + I.t + '3 oder ' + I.t + '2x.'); return; }
+        if (!op) { this.msg('no', 'Diese Umformung geht nicht. Beispiele: <b>−3</b>, <b>+2x</b>, <b>·2</b>, <b>:4</b>.'); return; }
+        var tL = apply(pl, op), tR = apply(pr, op);
+        if (!tL.a && !tR.a) { this.msg('no', 'Danach wäre das x verschwunden. Nimm eine andere Umformung.'); return; }
+        if (/\(/.test(c.L + c.R) && /(^|[^·:])\(/.test(c.L + c.R)) { this.msg('tip', 'Das geht, aber löse zuerst die Klammer auf: <b>ausmultiplizieren</b>.'); }
       }
-      this.msg('no', I.op ? 'Beim ' + (I.op === 'ausmult.' ? 'Ausmultiplizieren' : 'Zusammenfassen') + ' ändert sich der Wert nicht. ' + (eq(uL, pl) ? 'Rechts' : 'Links') + ' stimmt etwas nicht.' : 'Schreibe zuerst rechts vom Strich, was du auf beiden Seiten rechnest.'); return;
+      this.ph = 'L'; this.msg('', ''); this.redraw(); return;
     }
-    var op; try { op = parseOp(I.op); } catch (x) { this.msg('no', 'Rechts vom Strich steht eine Rechnung wie <b>−3</b>, <b>+2x</b>, <b>·2</b> oder <b>:4</b>.'); return; }
-    var eL = apply(pl, op), eR = apply(pr, op), okL = eq(uL, eL), okR = eq(uR, eR);
-    if (okL && okR) {
-      if (!eL.a && !eR.a) { this.msg('no', 'Jetzt ist das x verschwunden. Nimm eine andere Umformung.'); return; }
-      if (eL.a === 0 && eR.a) { return this.accept(opStr(op), I.L, I.R, 'Richtig gerechnet. Das x steht jetzt rechts. Das geht, ist aber ungewohnt.'); }
-      return this.accept(opStr(op), I.L, I.R, !simple(I.L) || !simple(I.R) ? 'Richtig. Fasse in der nächsten Zeile zusammen.' : '');
+    var side = this.ph, str = I[side], prev = side === 'L' ? pl : pr;
+    if (!str) { this.msg('no', 'Schreibe die neue ' + (side === 'L' ? 'linke' : 'rechte') + ' Seite in die blauen Kästchen.'); return; }
+    var u = tryParse(str);
+    if (!u) { this.bad = side; this.draw(); this.msg('no', 'Das kann ich nicht lesen. Prüfe Zeichen und Klammern.'); return; }
+    var want = op ? apply(prev, op) : prev;
+    if (!eq(u, want)) {
+      this.bad = side; this.draw();
+      this.msg('no', (side === 'L' ? 'Die linke' : 'Die rechte') + ' Seite stimmt noch nicht.' + (I.hint ? ' Beim ' + (I.hint === 'ausmult.' ? 'Ausmultiplizieren' : 'Zusammenfassen') + ' ändert sich der Wert nicht.' : diag(u, prev, want, op)));
+      return;
     }
-    var side = !okL && !okR ? 'Links und rechts' : !okL ? 'Links' : 'Rechts', tip = '';
-    var f = flip(op);
-    if ((!okL && eq(uL, pl)) || (!okR && eq(uR, pr))) tip = ' Du musst auf <b>beiden</b> Seiten ' + opStr(op) + ' rechnen.';
-    else if ((!okL && eq(uL, apply(pl, f))) || (!okR && eq(uR, apply(pr, f)))) tip = ' Achte auf das Vorzeichen: gerechnet wird ' + opStr(op) + '.';
-    else if ((!okL && eq(uL, lin(-eL.a, -eL.b))) || (!okR && eq(uR, lin(-eR.a, -eR.b)))) tip = ' Prüfe das <b>Vorzeichen</b>: Minus durch Plus ergibt Minus, Minus durch Minus ergibt Plus.';
-    else if (!okR && Math.abs(uR.b - eR.b) <= 2 && uR.a === eR.a) tip = ' Rechne die Zahl noch einmal nach.';
-    this.msg('no', side + ' stimmt die neue Zeile noch nicht.' + tip);
+    if (side === 'L') { this.ph = 'R'; this.msg('ok', '✓ Linke Seite stimmt. Jetzt die rechte Seite.'); this.redraw(); return; }
+    if (I.hint && norm(I.L) === norm(c.L) && norm(I.R) === norm(c.R)) { this.msg('no', 'Die Zeile ist noch genauso wie vorher.'); return; }
+    var note = '';
+    if (op && !want.a && apply(pl, op).a === 0) note = 'Das x steht jetzt rechts. Das geht, ist aber ungewohnt.';
+    if (!simple(I.L) || !simple(I.R)) note = 'Fasse in der nächsten Zeile zusammen.';
+    this.accept(this.opText(), I.L, I.R, note);
   };
+  Trainer.prototype.check = Trainer.prototype.weiter;
   Trainer.prototype.accept = function (op, L, R, note) {
     var c = this.cur();
     c.op = op;
@@ -359,10 +389,10 @@
         l.b ? 'Das x steht schon links. Jetzt muss die Zahl ohne x auf die andere Seite.' :
         'Vor dem x steht noch ' + fmt(l.a) + '. Teile beide Seiten durch diese Zahl.';
     } else if (this.tipN === 2) {
-      t = e.hint ? 'Rechts vom Strich: <b>' + e.hint + '</b>. Die neue linke Seite beginnt mit ' + e.L.slice(0, 2) + ' …' : 'Rechne auf beiden Seiten <b>' + e.opS + '</b>.';
+      t = e.hint ? 'Wähle <b>' + (e.hint === 'ausmult.' ? 'ausmultiplizieren' : 'zusammenfassen') + '</b>. Die neue linke Seite beginnt mit ' + e.L.slice(0, 2) + ' …' : 'Rechne auf beiden Seiten <b>' + e.opS + '</b>.';
     } else {
       t = 'So geht die Zeile: <b>' + e.L + ' = ' + e.R + '</b> &nbsp;(' + (e.hint || '| ' + e.opS) + ')';
-      if (this.level === 3) { this.inp = { op: e.hint || e.opS, L: e.L, R: e.R }; this.draw(); }
+      if (this.level === 3) { this.inp = e.hint ? { hint: e.hint, t: '', v: '', L: e.L, R: e.R } : { hint: '', t: e.opS[0], v: e.opS.slice(1), L: e.L, R: e.R }; this.ph = 'R'; this.redraw(); }
       if (this.level === 2) { this.gaps.forEach(function (g) { g.val = g.want; g.bad = false; }); this.draw(); }
     }
     this.msg('tip', '💡 ' + t);
@@ -376,18 +406,18 @@
       var row = { L: cellsOf(ln.L), R: cellsOf(ln.R), op: ln.op ? (/^(ausmult\.|zus\.fass\.)$/.test(ln.op) ? { hint: ln.op } : cellsOf(ln.op)) : [] };
       if (last && !self.done) {
         if (lv === 2) { row.op = self.exp.hint ? { hint: self.exp.hint } : self.zones.op; row.opZone = 'op'; }
-        if (lv === 3) { row.op = /^(ausmult\.|zus\.fass\.)$/.test(self.inp.op) ? { hint: self.inp.op } : cellsOf(self.inp.op); row.input = 'op'; }
+        if (lv === 3) { var ot = self.opText(); row.op = HINTS.test(ot) ? { hint: ot } : cellsOf(ot); row.input = 'op'; }
       }
       rows.push(row);
     });
     if (!this.done) {
       if (lv === 1) rows.push({ L: [], R: [], op: [], empty: true });
       if (lv === 2) rows.push({ L: this.zones.L, R: this.zones.R, op: [], gapRow: true });
-      if (lv === 3) rows.push({ L: cellsOf(this.inp.L), R: cellsOf(this.inp.R), op: [], input: 'LR' });
+      if (lv === 3) rows.push({ L: cellsOf(this.inp.L), R: cellsOf(this.inp.R), op: [], input: 'LR', leftAlign: this.ph === 'L' });
     }
     var lw = 2, rw = 2, ow = 4;
     rows.forEach(function (r) { lw = Math.max(lw, r.L.length + 1); rw = Math.max(rw, r.R.length + 1); if (r.op.length) ow = Math.max(ow, r.op.length + 1); });
-    if (lv === 3) { lw = Math.max(lw, 7); rw = Math.max(rw, 5); ow = Math.max(ow, 6); }
+    if (lv === 3) { lw = Math.max(lw, 7, this.inp.L.length + 2); rw = Math.max(rw, 5); ow = Math.max(ow, 6); }
     if (lv === 1) { var e = this.exp || {}; lw = Math.max(lw, 7); rw = Math.max(rw, 5); }
     var EQ = lw, BAR = EQ + 1 + rw + 1, W = BAR + ow;
     var avail = this.grid.parentNode.clientWidth - 4, k = Math.max(22, Math.min(40, Math.floor(avail / W)));
@@ -398,7 +428,8 @@
     rows.forEach(function (r, ri) {
       var cells = []; for (var i = 0; i < W; i++) cells.push({});
       var lastRow = ri === rows.length - 1;
-      r.L.forEach(function (c, i) { cells[EQ - r.L.length + i] = Object.assign({ z: 'L', zi: i }, c); });
+      var L0 = r.leftAlign ? 0 : EQ - r.L.length;
+      r.L.forEach(function (c, i) { cells[L0 + i] = Object.assign({ z: 'L', zi: i }, c); });
       if (!r.empty || true) cells[EQ] = { ch: '=' };
       r.R.forEach(function (c, i) { cells[EQ + 1 + i] = Object.assign({ z: 'R', zi: i }, c); });
       cells[BAR].bar = true;
@@ -406,12 +437,10 @@
       else r.op.forEach(function (c, i) { cells[BAR + i] = Object.assign({ bar: i === 0, op: true, z: 'op', zi: i }, c); });
       /* Eingabezonen markieren */
       
-      if (r.input === 'op') { for (var j2 = BAR; j2 < W; j2++) { cells[j2].zone = 'op'; } var p = BAR + (r.op.hint ? 0 : r.op.length); if (self.zone === 'op' && p < W && !r.op.hint) cells[p].cur = true; }
+      if (r.input === 'op' && self.ph === 'op') { for (var j2 = BAR; j2 < W; j2++) cells[j2].zone = 'op'; var p = BAR + (r.op.hint ? 0 : r.op.length); if (p < W && !r.op.hint) cells[p].cur = true; }
       if (r.input === 'LR') {
-        for (var j3 = 0; j3 < EQ; j3++) cells[j3].zone = 'L';
-        for (var j4 = EQ + 1; j4 < BAR - 1; j4++) cells[j4].zone = 'R';
-        if (self.zone === 'L') { if (r.L.length) cells[EQ - 1].cur = 'end'; else cells[EQ - 1].cur = true; }
-        if (self.zone === 'R') { var q = EQ + 1 + r.R.length; if (q < BAR - 1) cells[q].cur = true; }
+        if (self.ph === 'L') { for (var j3 = 0; j3 < EQ; j3++) cells[j3].zone = 'L'; if (r.L.length < EQ) cells[r.L.length].cur = true; }
+        if (self.ph === 'R') { for (var j4 = EQ + 1; j4 < BAR - 1; j4++) cells[j4].zone = 'R'; var q = EQ + 1 + r.R.length; if (q < BAR - 1) cells[q].cur = true; }
       }
       if (lv === 2 && !self.done && (r.gapRow || (r.opZone && ri === rows.length - 2))) {
         cells.forEach(function (c) { var m = c.z && gapMap[(r.opZone ? 'op' : c.z) + c.zi]; if (m && (r.opZone ? c.z === 'op' : c.z !== 'op')) { c.gap = m; c.ch = m.g.val; } });
@@ -421,8 +450,8 @@
         if (c.bar) d.classList.add('kbar');
         if (c.op) d.classList.add('kop');
         if (c.blank) d.classList.add('kin');
-        if (c.zone && self.zone === c.zone) d.classList.add('kin');
-        if (c.zone) { d.dataset.zone = c.zone; d.addEventListener('click', function () { self.zone = c.zone; self.draw(); }); }
+        if (c.zone) d.classList.add('kin');
+        if (c.zone && self.bad === c.zone) d.classList.add('kbad2');
         if (c.gap) { d.classList.add('kin'); if (c.gap.n === self.gi) d.classList.add('kcur'); if (c.gap.g.bad) d.classList.add('kbad'); d.addEventListener('click', function () { self.gi = c.gap.n; self.draw(); }); }
         if (c.cur) d.classList.add(c.cur === 'end' ? 'kend' : 'kcur');
         var t = document.createElement('span'); t.className = 'kt'; if (c.ch === M) t.innerHTML = '<span class="kmin" aria-label="minus"></span>'; else t.textContent = c.ch || ''; d.appendChild(t);
@@ -451,29 +480,37 @@
       var lab = document.createElement('p'); lab.className = 'k-q'; lab.textContent = 'Welche Umformung und welche Zeile kommen als Nächstes?';
       c.appendChild(lab); c.appendChild(box); return;
     }
-    var keys = this.level === 3 ?
-      ['7', '8', '9', 'x', '(', ')', '⌫', '4', '5', '6', '+', '−', '·', ':', '1', '2', '3', '0', ',', '|', '='] :
-      ['7', '8', '9', 'x', '+', '−', '⌫', '4', '5', '6', '1', '2', '3', '0'];
-    var kb = document.createElement('div'); kb.className = 'k-kb' + (this.level === 2 ? ' small' : '');
-    keys.forEach(function (k) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = k;
-      if (k === '|') { b.textContent = '| rechts'; b.className = 'wide'; b.title = 'Zur Umformung rechts vom Strich'; }
-      if (k === '=') { b.textContent = '= rechts'; b.className = 'wide'; b.title = 'Zur rechten Seite der Gleichung'; }
-      b.addEventListener('click', function () { self.key(k === '⌫' ? 'Backspace' : k); });
-      kb.appendChild(b);
-    });
-    c.appendChild(kb);
-    if (this.level === 3) {
-      var ex = document.createElement('div'); ex.className = 'k-kb2';
-      [['ausmult.', 'Klammer ausmultipliziert'], ['zus.fass.', 'Zusammengefasst'], ['links', '← linke Seite']].forEach(function (p) {
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = p[1];
-        b.addEventListener('click', function () { if (p[0] === 'links') { self.zone = 'L'; self.draw(); } else self.key(p[0]); });
-        ex.appendChild(b);
-      });
-      c.appendChild(ex);
-      var h = document.createElement('p'); h.className = 'k-q'; h.innerHTML = 'Erst rechts vom Strich eintragen, was du rechnest. Dann die neue Zeile: <b>linke Seite</b>, <b>= rechts</b>, rechte Seite.';
-      c.appendChild(h);
+    function btn(parent, label, k, cls) {
+      var b = document.createElement('button'); b.type = 'button'; b.innerHTML = label; if (cls) b.className = cls;
+      b.addEventListener('click', function () { self.key(k); }); parent.appendChild(b); return b;
     }
+    if (this.level === 3) {
+      var ph = this.ph, st = document.createElement('div'); st.className = 'k-steps';
+      [['op', '① Umformung'], ['L', '② linke Seite'], ['R', '③ rechte Seite']].forEach(function (p) {
+        var sp = document.createElement('span'); sp.textContent = p[1]; if (p[0] === ph) sp.className = 'on'; st.appendChild(sp);
+      });
+      c.appendChild(st);
+      var q = document.createElement('p'); q.className = 'k-q';
+      q.innerHTML = ph === 'op' ? 'Was rechnest du auf <b>beiden</b> Seiten? Erst die Rechenart, dann die Zahl oder den Term.' : ph === 'L' ? 'Schreibe die neue <b>linke</b> Seite (bis zum „=“).' : 'Schreibe die neue <b>rechte</b> Seite.';
+      c.appendChild(q);
+      if (ph === 'op') {
+        var ops = document.createElement('div'); ops.className = 'k-ops';
+        ['+', '−', '·', ':'].forEach(function (o) { var b = btn(ops, o, o, 'k-optype'); if (self.inp.t === o) b.classList.add('on'); });
+        var b1 = btn(ops, 'ausmultiplizieren', 'ausmult.', 'k-optype txt'), b2 = btn(ops, 'zusammenfassen', 'zus.fass.', 'k-optype txt');
+        if (self.inp.hint === 'ausmult.') b1.classList.add('on'); if (self.inp.hint === 'zus.fass.') b2.classList.add('on');
+        c.appendChild(ops);
+      }
+    }
+    var keys = this.level === 2 ? ['7', '8', '9', 'x', '+', '−', '⌫', '4', '5', '6', '1', '2', '3', '0'] :
+      this.ph === 'op' ? ['7', '8', '9', 'x', '(', ')', '⌫', '4', '5', '6', '', '', '', '', '1', '2', '3', '0', ','] :
+      ['7', '8', '9', 'x', '(', ')', '⌫', '4', '5', '6', '+', '−', '·', ':', '1', '2', '3', '0', ','];
+    var kb = document.createElement('div'); kb.className = 'k-kb';
+    keys.forEach(function (k) { if (!k) { var sp = document.createElement('span'); kb.appendChild(sp); return; } btn(kb, k === '−' ? '<span class="kmin"></span>' : k, k === '⌫' ? 'Backspace' : k, k === '⌫' ? 'kdel' : ''); });
+    c.appendChild(kb);
+    var nav = document.createElement('div'); nav.className = 'k-nav';
+    btn(nav, '◂ Zurück', 'zurueck', 'k-back');
+    btn(nav, 'Weiter ▸', 'weiter', 'k-go');
+    c.appendChild(nav);
   };
 
   /* Beispiel (statisch) */
