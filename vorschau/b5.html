@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baustein 5 – Lernpfad quadratische Funktionen</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4 Q16 52 28 4' fill='none' stroke='%23144FCF' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=68abc54c">
+<link rel="stylesheet" href="assets/style.css?v=037f6a9f">
 <script src="assets/ui.js?v=29061a6f"></script>
 <script src="assets/mini.js?v=a4f8a4e5"></script>
 </head>
@@ -28,38 +28,86 @@
 <div class="ptabs" role="tablist" aria-label="Bereiche dieses Bausteins"><button type="button" role="tab" id="tab-v" aria-controls="pan-v" aria-selected="true"><span>1</span> Verstehen</button><button type="button" role="tab" id="tab-u" aria-controls="pan-u" aria-selected="false"><span>2</span> Üben</button></div>
 <div class="ppanel" id="pan-v" role="tabpanel" aria-labelledby="tab-v">
 <p class="pk-tip note" style="margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;background:var(--blue-soft)">🧠 <b>Parabeln im Kopf:</b> Gleichung ansehen, Parabel vorstellen, scribbeln, vergleichen. <a href="kopf.html?stufe=5"><b>Jetzt üben →</b></a></p>
-<div class="grid2">
-      <div class="block">
-        <h3>Erklärung</h3>
-        <div class="formula">f(x) = ax² + bx + c<small>c = f(0) ist der y-Achsenabschnitt, im Sachkontext oft die Starthöhe.</small></div>
-        <p><b>Scheitelpunktform → Normalform:</b> binomische Formel, dann ausmultiplizieren.</p>
-        <p><b>Scheitelpunkt aus der Normalform:</b> Zwei gleich hohe Punkte liegen symmetrisch. Der Scheitelpunkt liegt genau in der Mitte.</p>
-        <p>Beispiel <span class="m">f(x) = x² − 8x + 12</span>: Wo ist f(x) wieder 12? x² − 8x = 0 → x(x − 8) = 0 → x = 0 oder x = 8 → Mitte <b>xₛ = 4</b>, f(4) = −4 → <b>S(4 | −4)</b></p>
-        <p>Kurz mit der Formel:</p>
-        <div class="formula mf">xₛ = <span class="fr"><span>−b</span><span>2a</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; yₛ = f(xₛ)</div>
-      </div>
-      <div class="block">
-        <h3>Beispiel (ZAP 2023)</h3>
-        <p>Wasserstrahl <span class="m">f(x) = −0,08x² + 1,6x + 98</span>:</p>
-        <ol class="steps"><li><span>xₛ = <span class="fr"><span>−1,6</span><span>2 · (−0,08)</span></span> = <span class="fr"><span>−1,6</span><span>−0,16</span></span> = 10</span></li><li><span>yₛ = f(10) = −8 + 16 + 98 = 106</span></li><li><span><b>S(10|106)</b> → höchster Punkt in 106 cm Höhe</span></li></ol>
-      </div>
-    </div>
+<div class="block b5c"><h3>Worum geht es?</h3>
+
+<p>Eine Parabel kann in zwei Formen gegeben sein:</p>
+<div class="b5two"><div><small>Scheitelpunktform</small><span class="m">f(x) = (x − 3)² − 4</span><em>S kann man ablesen.</em></div><div><small>Normalform</small><span class="m">f(x) = x² − 6x + 5</span><em>S muss man berechnen.</em></div></div>
+<p>In der Normalform berechnest du den Scheitelpunkt in <b>4 Schritten</b>:</p>
+<ol class="b5ov"><li>a, b, c ablesen</li><li>x<sub>S</sub> berechnen</li><li>y<sub>S</sub> berechnen</li><li>S angeben</li></ol>
+<p>Wir rechnen alles an einem Beispiel: <span class="m">f(x) = x² − 6x + 5</span></p>
+</div>
+<div class="block b5c"><h3>Schritt 1: a, b und c ablesen</h3>
+
+<p>Die Normalform heißt <span class="m">f(x) = <b class="ca">a</b>x² + <b class="cb">b</b>x + <b class="cc">c</b></span>.</p>
+<p>Die Zahl <b>vor x²</b> ist a. Die Zahl <b>vor x</b> ist b. Die Zahl <b>ohne x</b> ist c.</p>
+<div class="b5ex"><span class="m">f(x) = x² − 6x + 5</span>
+<div class="eqg"><span class="eqlab"></span><span class="eql">a</span><span class="eqo">=</span><span class="eqr">1</span><span class="eqn">x² heißt 1x²</span><span class="eqlab"></span><span class="eql">b</span><span class="eqo">=</span><span class="eqr">−6</span><span class="eqn">Minus gehört dazu</span><span class="eqlab"></span><span class="eql">c</span><span class="eqo">=</span><span class="eqr">5</span><span class="eqn"></span></div></div>
+<p class="b5m"><b>Merke:</b> Das Vorzeichen gehört immer zur Zahl. Fehlt ein Teil, ist die Zahl 0.<br>Beispiel: f(x) = −x² + 4x → a = −1, b = 4, c = 0</p>
+</div>
+<div class="block b5c"><h3>Schritt 2: x<sub>S</sub> berechnen</h3>
+
+<p>Für die x-Koordinate des Scheitelpunkts gibt es eine Formel:</p>
+<div class="b5f">x<sub>S</sub> = <span class="fr"><span>−b</span><span>2 · a</span></span></div>
+<p>Setze b und a <b>mit Klammern</b> ein:</p>
+<div class="b5ex"><div class="eqg"><span class="eqlab"></span><span class="eql">x<sub>S</sub></span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>−(−6)</span><span>2 · 1</span></span></span><span class="eqn">einsetzen</span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>6</span><span>2</span></span></span><span class="eqn">−(−6) = +6</span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr"><b>3</b></span><span class="eqn">ausrechnen</span></div></div>
+<p class="b5m"><b>Merke:</b> Minus mal Minus ergibt Plus: −(−6) = 6.</p>
+</div>
+<div class="block b5c"><h3>Schritt 3: y<sub>S</sub> berechnen</h3>
+
+<p>Setze x<sub>S</sub> = 3 für <b>jedes x</b> in die Funktion ein:</p>
+<div class="b5ex"><div class="eqg"><span class="eqlab"></span><span class="eql">y<sub>S</sub></span><span class="eqo">=</span><span class="eqr">f(3)</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr">3² − 6 · 3 + 5</span><span class="eqn">3 einsetzen</span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr">9 − 18 + 5</span><span class="eqn">Punkt vor Strich</span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr"><b>−4</b></span><span class="eqn">ausrechnen</span></div></div>
+<p class="b5m"><b>Merke:</b> Ist x<sub>S</sub> negativ, setze es mit Klammern ein: (−2)² = 4, aber −2² = −4.</p>
+</div>
+<div class="block b5c"><h3>Schritt 4: S angeben</h3>
+
+<p>Schreibe die beiden Ergebnisse als Punkt auf:</p>
+<div class="b5f">S(3 | −4)</div>
+<p><b>Hoch oder tief?</b> Schau auf a:</p>
+<ul class="b5l"><li>a &gt; 0 → nach oben offen → S ist der <b>Tiefpunkt</b></li><li>a &lt; 0 → nach unten offen → S ist der <b>Hochpunkt</b></li></ul>
+<p>Hier ist a = 1 &gt; 0 → <b>Tiefpunkt</b>.</p>
+<p><b>Scheitelpunktform:</b> a bleibt gleich, S kommt in die Form:<br><span class="m">f(x) = (x − 3)² − 4</span></p>
+<p class="b5m"><b>Merke:</b> In der Klammer steht das <b>umgekehrte</b> Vorzeichen von x<sub>S</sub>.</p>
+</div>
+<div class="block b5c"><h3>Noch ein Beispiel mit a ≠ 1</h3>
+
+<p><span class="m">f(x) = 2x² − 8x + 3</span></p>
+<div class="b5ex"><div class="eqg"><span class="eqlab">①</span><span class="eql">a</span><span class="eqo">=</span><span class="eqr">2,  b = −8,  c = 3</span><span class="eqn"></span><span class="eqlab">②</span><span class="eql">x<sub>S</sub></span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>−(−8)</span><span>2 · 2</span></span> = <span class="fr"><span>8</span><span>4</span></span> = 2</span><span class="eqn"></span><span class="eqlab">③</span><span class="eql">y<sub>S</sub></span><span class="eqo">=</span><span class="eqr">f(2) = 2 · 2² − 8 · 2 + 3</span><span class="eqn"></span><span class="eqlab"></span><span class="eql"></span><span class="eqo">=</span><span class="eqr">8 − 16 + 3 = −5</span><span class="eqn"></span><span class="eqlab">④</span><span class="eql">S</span><span class="eqo">=</span><span class="eqr"><b>S(2 | −5)</b></span><span class="eqn">a = 2 &gt; 0 → Tiefpunkt</span></div></div>
+<p>Scheitelpunktform: <span class="m">f(x) = 2(x − 2)² − 5</span></p>
+<p class="b5m"><b>Merke:</b> Bei a ≠ 1 steht a auch in der Scheitelpunktform vor der Klammer.</p>
+</div>
+<div class="block b5c"><h3>Warum klappt die Formel?</h3>
+
+<p>Eine Parabel ist <b>symmetrisch</b>. Der Scheitelpunkt liegt genau in der <b>Mitte</b>.</p>
+<p>Bei <span class="m">f(x) = x² − 6x + 5</span> gilt: f(0) = 5 und f(6) = 5.<br>Die Mitte von 0 und 6 ist <b>3</b>. Das ist x<sub>S</sub>.</p>
+<p>Probiere es aus: Verändere c. Die Parabel wandert nur hoch und runter. x<sub>S</sub> bleibt gleich.</p>
 <div class="plab" data-k="c"></div>
+</div>
+<div class="block b5c"><h3>Sachaufgabe (ZAP 2023)</h3>
 
-<div class="block" id="w5spf" style="margin-top:16px;border-left:4px solid var(--blue)"><h3>Scheitelpunkt in 4 Schritten</h3>
-<ol class="steps">
-<li><span><b>a, b, c ablesen</b> – erst nach ax² + bx + c sortieren. Das Vorzeichen gehört zur Zahl!</span></li>
-<li><span><b>x<sub>S</sub> berechnen:</b> x<sub>S</sub> = <span class="fr"><span>−b</span><span>2 · a</span></span> – mit Klammern einsetzen.</span></li>
-<li><span><b>y<sub>S</sub> berechnen:</b> y<sub>S</sub> = f(x<sub>S</sub>) – x<sub>S</sub> mit Klammern in f einsetzen.</span></li>
-<li><span><b>S angeben und prüfen:</b> a &gt; 0 → <b>Tiefpunkt</b> (S ist der tiefste Punkt der Parabel), a &lt; 0 → <b>Hochpunkt</b> (S ist der höchste Punkt). <b>Wie viele Nullstellen?</b> Scheitelpunktform: f(x) = a(x − x<sub>S</sub>)² + y<sub>S</sub> (a bleibt).</span></li>
-</ol>
-<p style="margin-top:8px"><b>Beispiel:</b> f(x) = 2x² − 8x + 3</p>
-<div class="eqg"><span class="eqlab">①</span><span class="eql">a</span><span class="eqo">=</span><span class="eqr">2,  b = −8,  c = 3</span><span class="eqn"></span><span class="eqlab">②</span><span class="eql">x<sub>S</sub></span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>−(−8)</span><span>2 · 2</span></span> = <span class="fr"><span>8</span><span>4</span></span> = 2</span><span class="eqn"></span><span class="eqlab">③</span><span class="eql">y<sub>S</sub></span><span class="eqo">=</span><span class="eqr">f(2) = 8 − 16 + 3 = −5</span><span class="eqn"></span><span class="eqlab">④</span><span class="eql">S</span><span class="eqo">=</span><span class="eqr"><b>S(2 | −5)</b>, Tiefpunkt</span><span class="eqn"></span><span class="eqlab"></span><span class="eql">f(x)</span><span class="eqo">=</span><span class="eqr"><b>2(x − 2)² − 5</b></span><span class="eqn"></span></div>
-<p class="tip" style="margin-top:8px"><b>Nullstellen nicht vergessen:</b> Nullstellen sind die x-Werte, an denen der Graph die x-Achse schneidet (dort ist y = 0). Hier liegt S <b>unter</b> der x-Achse und die Parabel ist nach <b>oben</b> geöffnet → <b>zwei Nullstellen</b>. Die gleich hohen Punkte (0 | c) sind meistens <b>keine</b> Nullstellen.</p>
-<p class="tip" style="margin-top:8px"><b>Probe / „Zeige, dass f und g gleich sind“:</b> Immer die Scheitelpunktform ausmultiplizieren: 2(x − 2)² − 5 = 2(x² − 4x + 4) − 5 = 2x² − 8x + 3 ✓</p>
+<p>Ein Wasserstrahl: <span class="m">f(x) = −0,08x² + 1,6x + 98</span><br>Wie hoch ist der Strahl höchstens?</p>
+<div class="b5ex"><div class="eqg"><span class="eqlab">①</span><span class="eql">a</span><span class="eqo">=</span><span class="eqr">−0,08,  b = 1,6</span><span class="eqn"></span><span class="eqlab">②</span><span class="eql">x<sub>S</sub></span><span class="eqo">=</span><span class="eqr"><span class="fr"><span>−1,6</span><span>2 · (−0,08)</span></span> = <span class="fr"><span>−1,6</span><span>−0,16</span></span> = 10</span><span class="eqn"></span><span class="eqlab">③</span><span class="eql">y<sub>S</sub></span><span class="eqo">=</span><span class="eqr">f(10) = −8 + 16 + 98 = 106</span><span class="eqn"></span><span class="eqlab">④</span><span class="eql">S</span><span class="eqo">=</span><span class="eqr"><b>S(10 | 106)</b></span><span class="eqn">a &lt; 0 → Hochpunkt</span></div></div>
+<p><b>Antwort:</b> Der Strahl ist höchstens 106 cm hoch.</p>
+<p class="b5m"><b>Merke:</b> „Wie hoch?“ fragt nach dem <b>y-Wert</b>. „Wo?“ oder „Wann?“ fragt nach dem <b>x-Wert</b>.</p>
+</div>
+<div class="block b5c"><h3>Umgekehrt: Scheitelpunktform → Normalform</h3>
 
+<p>Das geht in 3 Schritten. Beispiel: <span class="m">f(x) = 2(x − 2)² − 5</span></p>
+<div class="b5ex"><div class="eqg"><span class="eqlab">①</span><span class="eql">f(x)</span><span class="eqo">=</span><span class="eqr">2(x² − 4x + 4) − 5</span><span class="eqn">binomische Formel</span><span class="eqlab">②</span><span class="eql"></span><span class="eqo">=</span><span class="eqr">2x² − 8x + 8 − 5</span><span class="eqn">ausmultiplizieren</span><span class="eqlab">③</span><span class="eql"></span><span class="eqo">=</span><span class="eqr"><b>2x² − 8x + 3</b></span><span class="eqn">zusammenfassen</span></div></div>
+<p class="b5m"><b>Merke:</b> Erst die Klammer ², dann mit a malnehmen. Hilfe: <a href="basis.html#bb3">Basis-Block 3</a></p>
+</div>
+<div class="block b5c"><h3>Wie viele Nullstellen?</h3>
+
+<p>Nullstellen: Hier schneidet die Parabel die x-Achse. Schau auf S und auf a.</p>
+<table class="b5t"><tr><th>nach oben offen (a &gt; 0)</th><th>Nullstellen</th></tr>
+<tr><td>S liegt <b>unter</b> der x-Achse</td><td><b>2</b></td></tr>
+<tr><td>S liegt <b>auf</b> der x-Achse</td><td><b>1</b></td></tr>
+<tr><td>S liegt <b>über</b> der x-Achse</td><td><b>0</b></td></tr></table>
+<p>Nach unten offen (a &lt; 0): genau umgekehrt (S über der x-Achse → 2).</p>
+<p>Beispiel: S(3 | −4), a = 1 → S unter der x-Achse, nach oben offen → <b>2 Nullstellen</b>.</p>
+</div>
+<div class="block b5c" id="w5spf"><h3>Jetzt du: Scheitelpunkt-Trainer</h3>
 <div class="vt" id="vt">
-<h3 style="margin-top:14px">Scheitelpunkt-Trainer – Schritt für Schritt</h3>
+
 <div class="vt-lv"><span>Stufe:</span><button type="button" data-l="1" aria-pressed="true">a = 1</button><button type="button" data-l="2" aria-pressed="false">a ≠ 1</button><button type="button" data-l="3" aria-pressed="false">Dezimalzahlen (ZAP)</button><button type="button" class="vt-new" id="vtNew">Neue Aufgabe ↻</button></div>
 <div class="vt-eq" id="vtEq"></div>
 <div class="vt-st" data-s="1"><b>① a, b, c ablesen</b><div class="vt-in">a = <input id="vta" inputmode="decimal"> b = <input id="vtb" inputmode="decimal"> c = <input id="vtc" inputmode="decimal"> <button type="button" class="btn" data-chk="1">Prüfen</button></div><p class="vt-fb" id="vtf1"></p></div>
