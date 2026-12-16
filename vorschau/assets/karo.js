@@ -108,7 +108,10 @@
     try { k = parse(kS); inn = parse(m[2]); rest = m[3] ? parse(m[3]) : null; } catch (e) { return null; }
     if (k.a || inn.a !== 1) return null;
     var K = k.b, p = inn.b, out = fmt(K) + '·x';
-    if (p) out += (K * p < 0 ? M : '+') + fmt(Math.abs(K)) + '·' + fmt(Math.abs(p));
+    if (p) {
+      if (K > 0) out += (p < 0 ? M : '+') + fmt(K) + '·' + fmt(Math.abs(p));          /* 3(x − 2) → 3·x − 3·2 */
+      else out += M + fmt(-K) + '·' + (p < 0 ? '(' + fmt(p) + ')' : fmt(p));      /* −3(x − 4) → −3·x − 3·(−4) */
+    }
     if (m[3]) out += m[3];
     return out;
   }
