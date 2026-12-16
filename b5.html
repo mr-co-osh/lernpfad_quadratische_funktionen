@@ -71,9 +71,9 @@
     </div>
     <!-- NFSPF --><div class="block" id="w5spf" style="margin-top:16px;border-left:4px solid var(--blue)"><h3>Scheitelpunkt in 4 Schritten</h3>
 <ol class="steps">
-<li><span><b>a, b, c ablesen</b> – erst nach ax² + bx + c sortieren. Das Vorzeichen gehört zur Zahl!</span></li>
-<li><span><b>x<sub>S</sub> berechnen:</b> x<sub>S</sub> = <span class="fr"><span>−b</span><span>2 · a</span></span> – mit Klammern einsetzen.</span></li>
-<li><span><b>y<sub>S</sub> berechnen:</b> y<sub>S</sub> = f(x<sub>S</sub>) – x<sub>S</sub> mit Klammern in f einsetzen.</span></li>
+<li><span><b>a, b, c ablesen</b> : erst nach ax² + bx + c sortieren. Das Vorzeichen gehört zur Zahl!</span></li>
+<li><span><b>x<sub>S</sub> berechnen:</b> x<sub>S</sub> = <span class="fr"><span>−b</span><span>2 · a</span></span> . Mit Klammern einsetzen.</span></li>
+<li><span><b>y<sub>S</sub> berechnen:</b> y<sub>S</sub> = f(x<sub>S</sub>) . Setze x<sub>S</sub> mit Klammern in f einsetzen.</span></li>
 <li><span><b>S angeben und prüfen:</b> a &gt; 0 → <b>Tiefpunkt</b> (S ist der tiefste Punkt der Parabel), a &lt; 0 → <b>Hochpunkt</b> (S ist der höchste Punkt). <b>Wie viele Nullstellen?</b> Scheitelpunktform: f(x) = a(x − x<sub>S</sub>)² + y<sub>S</sub> (a bleibt).</span></li>
 </ol>
 <p style="margin-top:8px"><b>Beispiel:</b> f(x) = 2x² − 8x + 3</p>
@@ -145,9 +145,9 @@
   function chk(k){
     if(k===1){
       var a=num($('vta').value),b=num($('vtb').value),c=num($('vtc').value),msg=[];
-      if(!near(a,P.a)) msg.push(P.a===1||P.a===-1?'a: Steht vor dem x² keine Zahl, ist a = '+fmt(P.a)+'.':'a: Das ist die Zahl vor dem x² – mit Vorzeichen.');
-      if(!near(b,P.b)) msg.push('b: Das ist die Zahl vor dem x'+(P.b<0?' – das Minus gehört dazu':'')+'.');
-      if(!near(c,P.c)) msg.push('c: Das ist die Zahl ohne x'+(P.c<0?' – mit Minus':'')+(P.c===0?' (fehlt sie, ist c = 0)':'')+'.');
+      if(!near(a,P.a)) msg.push(P.a===1||P.a===-1?'a: Steht vor dem x² keine Zahl, ist a = '+fmt(P.a)+'.':'a: Das ist die Zahl vor dem x² , mit Vorzeichen.');
+      if(!near(b,P.b)) msg.push('b: Das ist die Zahl vor dem x'+(P.b<0?' , das Minus gehört dazu':'')+'.');
+      if(!near(c,P.c)) msg.push('c: Das ist die Zahl ohne x'+(P.c<0?' , mit Minus':'')+(P.c===0?' (fehlt sie, ist c = 0)':'')+'.');
       if(msg.length){fb(1,msg.join('<br>'),false);return}
       fb(1,'✓ Richtig abgelesen.',true);$('vtfr').innerHTML='<span class="fr"><span>−'+br(P.b)+'</span><span>2 · '+br(P.a)+'</span></span>';show(2);
     } else if(k===2){
@@ -167,7 +167,7 @@
       ok++;
       var spf=(P.a===1?'':P.a===-1?'−':fmt(P.a))+'(x '+(P.xs<0?'+ '+fmt(-P.xs):'− '+fmt(P.xs))+')²'+(P.ys?(P.ys<0?' − ':' + ')+fmt(Math.abs(P.ys)):'');
       fb(4,'✓ '+(tp==='t'?'Tiefpunkt':'Hochpunkt')+', '+['keine Nullstelle','eine Nullstelle','zwei Nullstellen'][ns]+'. Scheitelpunktform: f(x) = '+spf,true);
-      $('vtScore').textContent='Geschafft: '+ok+' von '+done+' – weiter mit „Neue Aufgabe ↻“';
+      $('vtScore').textContent='Geschafft: '+ok+' von '+done+' → weiter mit „Neue Aufgabe ↻“';
     }
   }
   document.querySelectorAll('#vt [data-chk]').forEach(function(b){b.addEventListener('click',function(){chk(+b.dataset.chk)})});
@@ -201,9 +201,9 @@
   </main>
 </div>
 <footer><div class="wrap">Lernpfad quadratische Funktionen · Mathematik 10 E-Kurs · passend zu den Bausteinen 1–8 der Unterrichtseinheit · <a href="links.html">↗ Weitere Seiten zum Üben</a></div></footer>
-<script src="assets/app.js?v=8f684952"></script>
+<script src="assets/app.js?v=8492dc41"></script>
 <script src="assets/schritt-trainer.js?v=69810e0c"></script>
-<script src="assets/explorer.js?v=983b11eb"></script>
+<script src="assets/explorer.js?v=8479628b"></script>
 <style>
 .stdfuss{display:block;clear:both;margin:32px 0 0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(128,128,128,.35);font:12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;text-align:left;position:relative;z-index:1}
 .stdfuss *{box-sizing:border-box}

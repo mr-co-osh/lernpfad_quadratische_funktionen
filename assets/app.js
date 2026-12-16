@@ -169,7 +169,7 @@
     ['den Scheitelpunkt einer Parabel in Normalform berechnen (maximale Höhe) und die Scheitelpunktform angeben.','2023 c, 2024 c'],
     ['Nullstellen mit der pq-Formel, durch Ausklammern oder Wurzelziehen berechnen.','2023 b, 2026 d'],
     ['berechnen, an welcher Stelle eine Funktion einen bestimmten Wert hat (f(x) = k).','2022 c, 2023 d'],
-    ['Schnittpunkte von zwei Parabeln oder von Parabel und Gerade berechnen – mit x- und y-Wert.','2024 d, 2026 e'],
+    ['Schnittpunkte von zwei Parabeln oder von Parabel und Gerade berechnen , mit x- und y-Wert.','2024 d, 2026 e'],
     ['in einem Sachtext erkennen, welche Rechnung gefragt ist, und mit Antwortsatz antworten.','alle'],
     ['Abstände im Sachkontext richtig berücksichtigen (Säule, Netz, Breite).','2023, 2026'],
     ['zu einer Beschreibung passende Gleichungen auswählen und eine Flugbahn skizzieren.','2024 e, f']
@@ -299,7 +299,7 @@
     {t:'Normalform', b:['B5'], d:'f(x) = ax² + bx + c. Ohne Klammer. Die Zahl c zeigt, wo die Parabel die y-Achse schneidet.', e:'f(x) = −x² + 4x + 1: Schnitt mit der y-Achse bei 1.'},
     {t:'quadratische Ergänzung (Extra)', b:['B5'], d:'Für Neugierige – in der ZAP nicht nötig. Damit formst du die Normalform direkt in die Scheitelpunktform um. Du ergänzt eine Zahl so, dass eine binomische Formel entsteht, und ziehst sie gleich wieder ab. So: Zahl vor x halbieren, quadrieren, addieren und abziehen. Ist a nicht 1, klammerst du a vorher aus.', e:'x² − 6x + 5 = x² − 6x + <b>9</b> − <b>9</b> + 5 = (x − 3)² − 4 → S(3 | −4). Die 9 ist (6 : 2)² = 3².'},
     {t:'Klammer auflösen (ausmultiplizieren)', b:['Startklar','B5'], d:'Jeder Teil in der Klammer wird mit der Zahl vor der Klammer malgenommen. Auch das Vorzeichen.', e:'3(x + 4) = 3x + 12;   −2(x − 5) = −2x + 10'},
-    {t:'binomische Formeln', b:['B5'], d:'Abkürzungen für „Klammer mal Klammer“. ① (a + b)² = a² + 2ab + b²  ② (a − b)² = a² − 2ab + b²  ③ (a + b)(a − b) = a² − b²', e:'(x + 2)² = x² + 4x + 4 – das Mittelglied 4x nicht vergessen!', fig:'flaeche'},
+    {t:'binomische Formeln', b:['B5'], d:'Abkürzungen für „Klammer mal Klammer“. ① (a + b)² = a² + 2ab + b²  ② (a − b)² = a² − 2ab + b²  ③ (a + b)(a − b) = a² − b²', e:'(x + 2)² = x² + 4x + 4 . Das Mittelglied 4x nicht vergessen!', fig:'flaeche'},
     {t:'quadrieren', b:['Startklar','B2'], d:'Eine Zahl mal sich selbst nehmen. Bei negativen Zahlen Klammern setzen!', e:'5² = 25;   (−3)² = 9;   aber −3² = −9'},
     {t:'Wurzel', b:['Startklar','B6'], d:'Die Wurzel ist das Gegenteil vom Quadrieren. Welche Zahl mal sich selbst ergibt die Zahl?', e:'√49 = 7, weil 7 · 7 = 49. Bei x² = 49 gibt es zwei Lösungen: 7 und −7.'},
     {t:'pq-Formel', b:['B6'], d:'Mit dieser Formel berechnest du Nullstellen. Vorher muss die Gleichung so aussehen: x² + px + q = 0. Die Formel steht in der Formelsammlung.', e:'x² − 2x − 3 = 0: p = −2, q = −3 → x = 1 ± 2'},
@@ -496,14 +496,14 @@
         const b2 = pick([0.5,0.8,1,1.2,1.5]), b1 = Math.round((b2 + B) * 1000) / 1000, c = pick([1.5,1.8,2,2.2]);
         const y = Math.round((a1*x2*x2 + b1*x2 + c) * 100) / 100;
         return {t:'f(x) = ' + poly(a1,b1,c) + ' und g(x) = ' + poly(a2,b2,c) + '. Wo sind beide gleich hoch?', sol:[x2, y], ordered:true,
-          freeQ:'<b>Gib x und die Höhe des zweiten Schnittpunkts ein</b> (nicht x = 0), getrennt durch ; – z. B. 4; 3,1.', rows:[
+          freeQ:'<b>Gib x und die Höhe des zweiten Schnittpunkts ein</b> (nicht x = 0), getrennt durch ; , z. B. 4; 3,1.', rows:[
           row(poly(a1,b1,c), '=', poly(a2,b2,c), 'gleichsetzen'),
           row([S(A,'c2','Bringe alles auf die linke Seite. Welche Zahl steht jetzt vor x²?','Rechne ' + f(a1) + ' − ' + par(a2) + '.'),
                S(B,'sx','Welche Zahl steht jetzt vor x?','Rechne ' + f(b1) + ' − ' + par(b2) + '. Die Zahl ohne x fällt weg: ' + f(c) + ' − ' + f(c) + ' = 0.')], '=', '0', 'alles auf eine Seite'),
           row('x(' + lead(A,'x') + sgn(B) + ')', '=', '0', 'x ausklammern'),
           row('x', '=', ['0  oder  x = ', S(x2,'n','x = 0 ist der Start. Löse ' + lin(A,B) + ' = 0.','Rechne ' + op(B) + ', dann : ' + par(A) + '.')]),
           row('f(' + f(x2) + ')', '≈', S(y,'n','Berechne die Höhe: Setze x = ' + f(x2) + ' in f ein (auf 2 Stellen runden).','f(' + f(x2) + ') = ' + f(a1) + ' · ' + f(x2) + '² + ' + f(b1) + ' · ' + f(x2) + ' + ' + f(c), 0.0051), 'y-Wert nicht vergessen!')],
-          fin:'Schnittpunkt (' + f(x2) + ' | ' + f(y) + ') – bei x = 0 starten beide'};
+          fin:'Schnittpunkt (' + f(x2) + ' | ' + f(y) + ') . Bei x = 0 starten beide'};
       },
       quad(){
         const k = Math.random();
