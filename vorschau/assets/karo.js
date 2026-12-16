@@ -92,7 +92,7 @@
   /* nächster Musterschritt */
   function next(L, R) {
     var l = parse(L), r = parse(R);
-    if (/\(/.test(L + R)) return { hint: 'ausmult.', L: lstr(l), R: lstr(r) };
+    if (/(^|[^·:])\(/.test(L + R)) return { hint: 'ausmult.', L: lstr(l), R: lstr(r) };
     if (!simple(L) || !simple(R)) return { hint: 'zus.fass.', L: lstr(l), R: lstr(r) };
     var op = null;
     if (r.a) op = { t: r.a > 0 ? '-' : '+', v: lin(Math.abs(r.a), 0) };
@@ -100,6 +100,17 @@
     else if (l.a !== 1) op = { t: '/', v: lin(0, l.a) };
     if (!op) return null;
     return { op: op, opS: opStr(op), L: lstr(apply(l, op)), R: lstr(apply(r, op)) };
+  }
+  /* Zwischenzeile beim Ausmultiplizieren: 3(x − 2) → 3·x − 3·2 */
+  function midLine(L) {
+    var m = /^([^(]*)\(([^()]*)\)(.*)$/.exec(L); if (!m) return null;
+    var kS = m[1] === '' ? '1' : (m[1] === M || m[1] === '-') ? '-1' : m[1], k, inn, rest;
+    try { k = parse(kS); inn = parse(m[2]); rest = m[3] ? parse(m[3]) : null; } catch (e) { return null; }
+    if (k.a || inn.a !== 1) return null;
+    var K = k.b, p = inn.b, out = fmt(K) + '·x';
+    if (p) out += (K * p < 0 ? M : '+') + fmt(Math.abs(K)) + '·' + fmt(Math.abs(p));
+    if (m[3]) out += m[3];
+    return out;
   }
   function solved(L, R) { return norm(L) === 'x' && tryParse(R) && !parse(R).a; }
 
@@ -196,7 +207,11 @@
     this.exp = next(c.L, c.R);
     if (!this.exp) { this.finish(); return; }
     if (this.level === 1) this.mkChoices();
-    if (this.level === 2) this.mkGaps();
+    if (this.level === 2) {
+      var mid = this.exp.hint === 'ausmult.' && !/\(/.test(c.R) ? midLine(c.L) : null;
+      if (mid) this.exp = { hint: 'ausmult.', L: mid, R: c.R, mid: true };
+      this.mkGaps();
+    }
     if (this.level === 3) { this.inp = { op: '', L: '', R: '' }; this.zone = 'op'; }
     this.draw(); this.drawCtl();
   };
@@ -247,6 +262,12 @@
     ['op', 'L', 'R'].forEach(function (z) { var c = cand(z); if (!c.length) return; var n = z === 'L' && !e.hint ? 1 : 1; for (var k = 0; k < n; k++) gaps.push({ z: z, i: pick(c) }); });
     if (gaps.length < 3) { var c = cand('R'); if (c.length > 1) gaps.push({ z: 'R', i: c.filter(function (i) { return !gaps.some(function (g) { return g.z === 'R' && g.i === i; }); })[0] }); }
     gaps = gaps.filter(function (g, k) { return g.i !== undefined && gaps.findIndex(function (h) { return h.z === g.z && h.i === g.i; }) === k; });
+    if (e.mid) {
+      var dots = []; zones.L.forEach(function (c, i) { if (c.ch === '·') dots.push(i); });
+      gaps = [];
+      if (dots.length > 1) { gaps.push({ z: 'L', i: dots[1] - 1 }); gaps.push({ z: 'L', i: dots[1] + 1 }); var sg = dots[1] - 2; while (sg > 0 && zones.L[sg].cm) sg--; if (/[−+]/.test(zones.L[dots[1] - 2] && zones.L[dots[1] - 2].ch)) gaps.push({ z: 'L', i: dots[1] - 2 }); }
+      else if (dots.length) gaps.push({ z: 'L', i: dots[0] - 1 });
+    }
     gaps.forEach(function (g) { g.want = zones[g.z][g.i].ch; g.val = ''; });
     this.zones = zones; this.gaps = gaps; this.gi = 0;
   };
@@ -473,6 +494,6 @@
     document.querySelectorAll('[data-karo]').forEach(function (el) { new Trainer(el); });
     document.querySelectorAll('[data-karo-ex]').forEach(function (el) { renderStatic(el, JSON.parse(el.getAttribute('data-karo-ex'))); });
   }
-  window.KaroTest = { parse: parse, lstr: lstr, next: next, makeTask: makeTask, simple: simple, parseOp: parseOp, apply: apply, cellsOf: cellsOf };
+  window.KaroTest = { midLine: midLine, parse: parse, lstr: lstr, next: next, makeTask: makeTask, simple: simple, parseOp: parseOp, apply: apply, cellsOf: cellsOf };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
