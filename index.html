@@ -6,59 +6,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lernpfad quadratische Funktionen</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4 Q16 52 28 4' fill='none' stroke='%23144FCF' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=9f92ffb3">
-<script src="assets/ui.js?v=bd7666df"></script>
+<link rel="stylesheet" href="assets/style.css?v=037f6a9f">
+<link rel="stylesheet" href="assets/karo.css?v=1532733f">
+<script src="assets/ui.js?v=29061a6f"></script>
 </head>
 <body>
 <script>
 (function(){ var M = {"startklar": "startklar.html", "skChips": "startklar.html#skChips", "sk0": "startklar.html#sk0", "sk1": "startklar.html#sk1", "sk2": "startklar.html#sk2", "sk3": "startklar.html#sk3", "skCanvas": "startklar.html#skCanvas", "sk4": "startklar.html#sk4", "sk5": "startklar.html#sk5", "sk6": "startklar.html#sk6", "skTrainer": "startklar.html#skTrainer", "skQ": "startklar.html#skQ", "skA": "startklar.html#skA", "skCheck": "startklar.html#skCheck", "skNew": "startklar.html#skNew", "skFb": "startklar.html#skFb", "skScore": "startklar.html#skScore", "ka": "ka.html", "w1": "b1.html", "w2": "b2.html", "w2e": "b2.html#w2e", "w2info": "b2.html#w2info", "w3": "b3.html", "w4": "b4.html", "w5": "b5.html", "w5spf": "b5.html#w5spf", "w6": "b6.html", "w6schnitt": "b6.html#w6schnitt", "w7": "b7.html", "w8": "b8.html", "fuev": "fuev.html", "fuevChips": "fuev.html#fuevChips", "fuev1": "fuev.html#fuev1", "fuev2": "fuev.html#fuev2", "fuev3": "fuev.html#fuev3", "fuev4": "fuev.html#fuev4", "fuev5": "fuev.html#fuev5", "fuev6": "fuev.html#fuev6", "fuev7": "fuev.html#fuev7", "basis": "basis.html", "bbChips": "basis.html#bbChips", "bb1": "basis.html#bb1", "bb2": "basis.html#bb2", "bb3": "basis.html#bb3", "bb4": "basis.html#bb4", "bb5": "basis.html#bb5", "bb6": "basis.html#bb6", "bbTrainer": "basis.html#bbTrainer", "stTabs": "basis.html#stTabs", "stTask": "basis.html#stTask", "stArea": "basis.html#stArea", "stForm": "basis.html#stForm", "stQ": "basis.html#stQ", "stHint": "basis.html#stHint", "stShow": "basis.html#stShow", "stNew": "basis.html#stNew", "stFb": "basis.html#stFb", "stScore": "basis.html#stScore", "labor": "labor.html", "labCanvas": "labor.html#labCanvas", "oa": "labor.html#oa", "sa": "labor.html#sa", "od": "labor.html#od", "sd": "labor.html#sd", "oe": "labor.html#oe", "se": "labor.html#se", "rSpf": "labor.html#rSpf", "rNf": "labor.html#rNf", "rS": "labor.html#rS", "rForm": "labor.html#rForm", "rN": "labor.html#rN", "rTab": "labor.html#rTab", "trainer": "trainer.html", "tq": "trainer.html#tq", "tform": "trainer.html#tform", "l1": "trainer.html#l1", "i1": "trainer.html#i1", "l2": "trainer.html#l2", "i2": "trainer.html#i2", "l3": "trainer.html#l3", "i3": "trainer.html#i3", "tnew": "trainer.html#tnew", "tfb": "trainer.html#tfb", "tscore": "trainer.html#tscore", "gtBlock": "trainer.html#gtBlock", "gt-lin": "trainer.html#gt-lin", "gt-quad": "trainer.html#gt-quad", "gt-schnitt": "trainer.html#gt-schnitt", "gtTask": "trainer.html#gtTask", "gtArea": "trainer.html#gtArea", "gtForm": "trainer.html#gtForm", "gtQ": "trainer.html#gtQ", "gtFree": "trainer.html#gtFree", "gtCheck": "trainer.html#gtCheck", "gtHint": "trainer.html#gtHint", "gtShow": "trainer.html#gtShow", "gtNew": "trainer.html#gtNew", "gtFb": "trainer.html#gtFb", "gtScore": "trainer.html#gtScore", "check": "ich-kann.html", "pbar": "ich-kann.html#pbar", "ptext": "ich-kann.html#ptext", "clist": "ich-kann.html#clist", "glossar": "glossar.html", "glQ": "glossar.html#glQ", "glF": "glossar.html#glF", "glN": "glossar.html#glN", "glGrid": "glossar.html#glGrid", "links": "links.html"};
   var h = decodeURIComponent(location.hash.slice(1)); if(h && M[h]) location.replace(M[h]); })();
 </script>
-<header class="hero" id="top">
+<header class="hero home" id="top">
   <div class="wrap">
-    <div>
+    <div class="home-head">
       <div class="eyebrow">Mathematik 10 · E-Kurs · Ziel: ZAP</div>
       <h1>Lernpfad quadratische Funktionen</h1>
-      <p>Alles zu quadratischen Funktionen an einem Ort: kurze Erklärungen, durchgerechnete Beispiele, typische Fehler und Übungen in drei Stufen. Dazu ein Parabel-Labor zum Ausprobieren und ein Trainer mit immer neuen Aufgaben.</p>
+      <p class="lead">Erklärungen, Beispiele und Übungen zu allen Bausteinen – dazu Trainer mit immer neuen Aufgaben.</p>
+    </div>
+    <div class="resume" id="resume" hidden><span>Du warst zuletzt bei <b id="resumeName"></b>.</span><a class="btn primary" id="resumeLink" href="b1.html">Weitermachen →</a></div>
+  </div>
+</header>
+<div class="wrap home-main">
+  <main>
+    <section class="hsec" aria-labelledby="h-bs">
+      <h2 id="h-bs">Bausteine</h2>
+      <ol class="blist">
+      <li class=""><a href="b1.html"><span class="bn">B1</span><span class="bt"><b>Lineare Funktionen</b><small>m und b ablesen, Gleichung aufstellen</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class=""><a href="b2.html"><span class="bn">B2</span><span class="bt"><b>Normalparabel</b><small>Von der Geraden zur Parabel, y = x² + e</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class=""><a href="b3.html"><span class="bn">B3</span><span class="bt"><b>Streckfaktor a</b><small>Wie a die Parabel verändert</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class=""><a href="b4.html"><span class="bn">B4</span><span class="bt"><b>Scheitelpunktform</b><small>y = a(x − d)² + e, Scheitelpunkt ablesen</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class=""><a href="b5.html"><span class="bn">B5</span><span class="bt"><b>Normalform</b><small>Umformen, Scheitelpunkt berechnen</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="ka"><a href="ka.html"><span class="bn">KA</span><span class="bt"><b>Klassenarbeit B1–B5</b><small>Was drankommt, Checkliste, Übungen</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class=""><a href="b6.html"><span class="bn">B6</span><span class="bt"><b>Nullstellen</b><small>Quadratische Gleichungen, pq-Formel</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class=""><a href="b7.html"><span class="bn">B7</span><span class="bt"><b>Sachaufgaben</b><small>Was ist gefragt? Ergebnis deuten</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="zap"><a href="b8.html"><span class="bn">B8</span><span class="bt"><b>ZAP Prüfungsfit</b><small>Original-Prüfungsaufgaben üben</small></span><span class="go" aria-hidden="true">→</span></a></li>
+      </ol>
+    </section>
+    <section class="hsec" aria-labelledby="h-tools">
+      <h2 id="h-tools">Üben und nachschlagen</h2>
+      <div class="tiles">
+      <a class="tile" href="startklar.html"><span class="ti" aria-hidden="true">▶</span><b>Startklar</b><small>Grundlagen auffrischen</small></a>
+      <a class="tile" href="basis.html"><span class="ti" aria-hidden="true">▦</span><b>Basis-Blöcke</b><small>Klammern, Gleichungen, pq-Formel – mit Schritt-Trainer</small></a>
+      <a class="tile" href="trainer.html"><span class="ti" aria-hidden="true">↻</span><b>Trainer</b><small>Immer neue Aufgaben</small></a>
+      <a class="tile" href="labor.html"><span class="ti" aria-hidden="true">⊕</span><b>Parabel-Labor</b><small>a, d und e ausprobieren</small></a>
+      <a class="tile" href="kopf.html"><span class="ti" aria-hidden="true">◎</span><b>Parabeln im Kopf</b><small>Kopfmathe zum Stundenstart</small></a>
+      <a class="tile" href="tippkarten.html"><span class="ti" aria-hidden="true">✦</span><b>Tippkarten</b><small>Kurz nachschlagen</small></a>
+      <a class="tile" href="fuev.html"><span class="ti" aria-hidden="true">✎</span><b>FÜV-Lösungen</b><small>Musterlösungen zu B1–B7</small></a>
+      <a class="tile" href="ich-kann.html"><span class="ti" aria-hidden="true">✓</span><b>Ich-kann-Liste</b><small>Abhaken, was du kannst</small></a>
+      <a class="tile" href="glossar.html"><span class="ti" aria-hidden="true">Aa</span><b>Glossar</b><small>Wichtige Wörter einfach erklärt</small></a>
+      </div>
+    </section>
+    <details class="howto-box">
+      <summary>So arbeitest du mit dem Lernpfad</summary>
       <ol class="howto">
         <li><span><b>Baustein wählen.</b> Oben im Baustein zeigt der Wegweiser: <b>Pflicht</b> · <b>Unsicher?</b> · <b>Extra</b>.</span></li>
         <li><span><b>Notizblatt:</b> Erklärung und Beispiel lesen, FÜV lösen, mit den FÜV-Lösungen vergleichen.</span></li>
         <li><span><b>Aufgaben A → B → C</b> von Grün nach Rot. Ziel: mindestens Typ B. Lösung erst aufklappen, wenn du fertig bist.</span></li>
         <li><span><b>Unsicher?</b> Basis-Blöcke, Trainer oder Startklar. <b>Fertig?</b> Typ C und Entdecken.</span></li>
       </ol>
-    </div>
-    <figure class="hero-fig" style="margin:0">
-      <canvas id="heroCanvas" width="520" height="340" aria-label="Normalparabel und verschobene Parabel im Koordinatensystem"></canvas>
-      <figcaption>y = x² und y = (x − 2)² − 3</figcaption>
-    </figure>
-    <nav class="pnav" aria-label="Bereiche">
-      <a class="nbtn sk" href="startklar.html" data-view="startklar">▶ Startklar für Funktionen</a>
-      <div class="nrow bs" aria-label="Bausteine">
-        <a class="nbtn wk" href="b1.html" data-view="w1"><b>B1</b> Lineare Funktionen</a>
-        <a class="nbtn wk" href="b2.html" data-view="w2"><b>B2</b> Normalparabel</a>
-        <a class="nbtn wk" href="b3.html" data-view="w3"><b>B3</b> Streckfaktor a</a>
-        <a class="nbtn wk" href="b4.html" data-view="w4"><b>B4</b> Scheitelpunktform</a>
-        <a class="nbtn wk" href="b5.html" data-view="w5"><b>B5</b> Normalform</a>
-        <a class="nbtn wk" href="ka.html" data-view="ka"><b>KA</b> Klassenarbeit B1–B5</a>
-        <a class="nbtn wk" href="b6.html" data-view="w6"><b>B6</b> Nullstellen</a>
-        <a class="nbtn wk" href="b7.html" data-view="w7"><b>B7</b> Sachaufgaben</a>
-      </div>
-      <a class="nbtn wk zap" href="b8.html" data-view="w8"><b>B8</b> ZAP Prüfungsfit – original Prüfungsaufgaben üben</a>
-      <div class="nrow bs gr" aria-label="Werkzeuge">
-        <a class="nbtn gr" href="labor.html" data-view="labor">⊕ Parabel-Labor</a>
-        <a class="nbtn gr" href="trainer.html" data-view="trainer">↻ Trainer</a>
-        <a class="nbtn gr" href="ich-kann.html" data-view="check">✓ Ich-kann-Liste</a>
-        <a class="nbtn gr" href="glossar.html" data-view="glossar">Aa Glossar</a>
-      </div>
-      <a class="nbtn gr wide" href="kopf.html" data-view="kopf">◎ Parabeln im Kopf – Kopfmathematik zum Stundenstart, auch für den Beamer</a>
-      <a class="nbtn gr wide" href="fuev.html" data-view="fuev">✎ Lösungen zu den FÜV – Musterlösungen zu Baustein 1–7</a>
-      <a class="nbtn gr wide" href="basis.html" data-view="basis">▦ Basis-Blöcke – Erklärungen, Lösungen zu den Blättern und Schritt-Trainer</a>
-    </nav>
-  </div>
-</header>
-<div class="wrap layout">
-  <main>
-    <div class="resume" id="resume" hidden><span>Du warst zuletzt bei <b id="resumeName"></b>.</span><a class="btn primary" id="resumeLink" href="b1.html">Weitermachen →</a></div>
+    </details>
   </main>
 </div>
 <script>
@@ -117,5 +122,6 @@
 <noscript><style>.stdfuss .stdfuss-panel[hidden]{display:block}.stdfuss .stdfuss-row{display:none}</style></noscript>
 <script>(function(){var b=document.querySelectorAll('.stdfuss-row button');b.forEach(function(x){x.addEventListener('click',function(){var on=x.getAttribute('aria-expanded')!=='true';b.forEach(function(y){y.setAttribute('aria-expanded','false');document.getElementById(y.getAttribute('aria-controls')).hidden=true;});if(on){x.setAttribute('aria-expanded','true');document.getElementById(x.getAttribute('aria-controls')).hidden=false;}});});})();</script>
 </footer>
+<script src="assets/karo.js?v=d93d3666"></script>
 </body>
 </html>
