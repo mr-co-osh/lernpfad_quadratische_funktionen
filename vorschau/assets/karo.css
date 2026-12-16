@@ -92,3 +92,8 @@
 @media (max-width:640px){ .k-ops{grid-template-columns:repeat(4,1fr)} .k-ops .txt{grid-column:span 2} .k-steps span{font-size:12px} }
 .k-fb{margin:10px 0 0}
 .k-fb:empty{min-height:0;margin:0}
+.k-kindbtn{display:inline-flex;gap:6px;align-items:center;font:600 14px/1 var(--f-body);padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer;margin:0 0 8px}
+.k-kindbtn b{color:var(--fg)}
+.k-kind[hidden]{display:none}
+.k-lv{margin-bottom:8px}.k-lv button{padding:9px 6px}
+.k-steps{margin-top:8px}.k-q{margin:6px 0 4px}

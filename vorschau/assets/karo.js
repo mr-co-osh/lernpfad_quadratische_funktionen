@@ -175,9 +175,9 @@
     root.innerHTML =
       '<div class="k-lv" role="group" aria-label="Stufe">' +
       '<button type="button" data-l="1"><b>1</b> Auswählen</button><button type="button" data-l="2"><b>2</b> Ergänzen</button><button type="button" data-l="3"><b>3</b> Selbst</button></div>' +
-      '<div class="k-kind" role="group" aria-label="Aufgabenart">' +
+      '<button type="button" class="k-kindbtn" aria-expanded="false">Aufgabenart: <b class="k-kindname">Gemischt</b> ▾</button>' +
+      '<div class="k-kind" role="group" aria-label="Aufgabenart" hidden>' +
       '<button type="button" data-k="all">Gemischt</button><button type="button" data-k="e">x auf einer Seite</button><button type="button" data-k="b">x auf beiden Seiten</button><button type="button" data-k="k">mit Klammer</button><button type="button" data-k="d">Dezimalzahlen</button></div>' +
-      '<p class="k-task">Löse die Gleichung.</p>' +
       '<div class="k-paper"><div class="k-grid" aria-live="polite"></div></div>' +
       '<p class="k-fb" role="status"></p>' +
       '<div class="k-ctl"></div>' +
@@ -185,11 +185,14 @@
       '<p class="k-score"></p>';
     this.grid = root.querySelector('.k-grid'); this.ctl = root.querySelector('.k-ctl'); this.fb = root.querySelector('.k-fb');
     root.querySelectorAll('.k-lv button').forEach(function (b) { b.addEventListener('click', function () { self.level = +b.dataset.l; self.save(); self.newTask(); }); });
-    root.querySelectorAll('.k-kind button').forEach(function (b) { b.addEventListener('click', function () { self.kind = b.dataset.k; self.save(); self.newTask(); }); });
+    var kb = root.querySelector('.k-kindbtn'), kd = root.querySelector('.k-kind');
+    kb.addEventListener('click', function () { kd.hidden = !kd.hidden; kb.setAttribute('aria-expanded', String(!kd.hidden)); });
+    root.querySelectorAll('.k-kind button').forEach(function (b) { b.addEventListener('click', function () { self.kind = b.dataset.k; self.save(); kd.hidden = true; kb.setAttribute('aria-expanded', 'false'); self.newTask(); }); });
     root.querySelector('.k-new').addEventListener('click', function () { self.newTask(); });
     root.querySelector('.k-tip').addEventListener('click', function () { self.tip(); });
     document.addEventListener('keydown', function (e) { if (!root.offsetParent || e.ctrlKey || e.metaKey || e.altKey) return; if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (self.key(e.key)) e.preventDefault(); });
     window.addEventListener('resize', function () { self.draw(); });
+    root.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button'); if (b) setTimeout(function () { b.blur(); }, 0); });
     this.newTask();
   }
   Trainer.prototype.save = function () { try { localStorage.setItem('qf-karo-lv', this.level); localStorage.setItem('qf-karo-kind', this.kind); } catch (e) {} };
@@ -197,6 +200,7 @@
     var r = this.root, self = this;
     r.querySelectorAll('.k-lv button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.l === self.level ? 'true' : 'false'); });
     r.querySelectorAll('.k-kind button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === self.kind ? 'true' : 'false'); });
+    var kn = r.querySelector('.k-kind button[data-k="' + self.kind + '"]'); if (kn) r.querySelector('.k-kindname').textContent = kn.textContent;
     this.task = makeTask(this.kind);
     this.lines = [{ L: this.task.L0, R: this.task.R0, op: '' }];
     this.done = false;
@@ -644,7 +648,7 @@
   function init() {
     document.querySelectorAll('.eqg:not(.eqg-src)').forEach(function (g) { try { karoize(g); } catch (e) { if (window.console) console.warn('karo', e); } });
 
-    document.querySelectorAll('[data-karo]').forEach(function (el) { new Trainer(el); });
+    document.querySelectorAll('[data-karo]').forEach(function (el) { window.KaroT = new Trainer(el); });
     document.querySelectorAll('[data-karo-ex]').forEach(function (el) { renderStatic(el, JSON.parse(el.getAttribute('data-karo-ex'))); });
   }
   window.KaroTest = { midLine: midLine, parse: parse, lstr: lstr, next: next, makeTask: makeTask, simple: simple, parseOp: parseOp, apply: apply, cellsOf: cellsOf };
